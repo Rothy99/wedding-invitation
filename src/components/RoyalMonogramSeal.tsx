@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface RoyalMonogramSealProps {
-  /** Monogram text to display, e.g. "ស • វ" */
+  /** Monogram text to display, e.g. "ច • ព" */
   monogram?: string;
   /** Size variant */
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -14,7 +14,7 @@ interface RoyalMonogramSealProps {
 }
 
 export const RoyalMonogramSeal: React.FC<RoyalMonogramSealProps> = ({
-  monogram = 'ស • វ',
+  monogram = 'ច • ព',
   size = 'md',
   className = '',
   isOpen = false,

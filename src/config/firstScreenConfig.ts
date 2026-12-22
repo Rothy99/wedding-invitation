@@ -144,7 +144,7 @@ export const firstScreenConfig: FirstScreenConfig = {
   image: {
     // Web-optimized copy of public/IMG_4837.JPG (1440x2160, ~459KB for instant mobile load)
     url: '/first_screen_cover.jpg',
-    alt: 'សិរីសួស្តីអាពាហ៍ពិពាហ៍ សុទ្ធា & សុខវត្ដី',
+    alt: 'សិរីសួស្តីអាពាហ៍ពិពាហ៍ ភឹម ចំរើន & សុខ ពេជ្រសុម៉ាលី',
     objectPosition: 'center 15%',
   },
 
@@ -157,10 +157,10 @@ export const firstScreenConfig: FirstScreenConfig = {
 
   branding: {
     badgeText: 'SAVE THE DATE',
-    sealMonogram: 'ស • វ',
-    dateTextKhmer: '១៨ · ធ្នូ · ២០២៦',
-    lunarDateTextKhmer: 'ត្រូវនឹងថ្ងៃ ៩ កើត ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០',
-    locationTextKhmer: 'សាលចំការដូង',
+    sealMonogram: 'ច • ព',
+    dateTextKhmer: '០៣-០៤ · មីនា · ២០២៧',
+    lunarDateTextKhmer: 'ត្រូវនឹងថ្ងៃ ១០-១១ រោច ខែមាឃ ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០',
+    locationTextKhmer: 'ក្រុងដូនកែវ ខេត្តតាកែវ',
     openButtonTextKhmer: 'បើកសំបុត្រអាពាហ៍ពិពាហ៍',
     openButtonSubtextKhmer: 'ចុចដើម្បីបើក & ស្តាប់ភ្លេងពិរោះៗ',
   },

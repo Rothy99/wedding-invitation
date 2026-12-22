@@ -79,7 +79,7 @@ export const CoupleSection: React.FC = () => {
                 <span className="text-[10px] sm:text-xs text-gold-300 font-bold">{groom.titleKhmer}</span>
 
                 {/* Groom Name */}
-                <h3 className="font-moul text-base sm:text-xl md:text-2xl text-gold-200 mt-0.5 leading-snug font-bold">
+                <h3 className="font-moul text-[13px] sm:text-lg md:text-xl text-gold-200 mt-0.5 leading-relaxed font-bold">
                   {groom.nameKhmer}
                 </h3>
                 <p className="text-[8px] sm:text-[10px] md:text-xs text-gold-300/80 tracking-wider font-semibold uppercase mt-0.5">
@@ -109,7 +109,7 @@ export const CoupleSection: React.FC = () => {
                 <span className="text-[10px] sm:text-xs text-gold-300 font-bold">{bride.titleKhmer}</span>
 
                 {/* Bride Name */}
-                <h3 className="font-moul text-base sm:text-xl md:text-2xl text-gold-200 mt-0.5 leading-snug font-bold">
+                <h3 className="font-moul text-[13px] sm:text-lg md:text-xl text-gold-200 mt-0.5 leading-relaxed font-bold">
                   {bride.nameKhmer}
                 </h3>
                 <p className="text-[8px] sm:text-[10px] md:text-xs text-gold-300/80 tracking-wider font-semibold uppercase mt-0.5">

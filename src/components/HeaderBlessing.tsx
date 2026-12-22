@@ -116,7 +116,7 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
 
         {/* Royal Wax Seal Monogram Badge */}
         <div className="flex justify-center -mt-1 mb-3">
-          <RoyalMonogramSeal size="sm" monogram="ស • វ" />
+          <RoyalMonogramSeal size="sm" monogram="ច • ព" />
         </div>
 
         {/* Card Content */}

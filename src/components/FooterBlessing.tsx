@@ -29,7 +29,7 @@ export const FooterBlessing: React.FC<FooterBlessingProps> = ({ onReopenEnvelope
         {/* Monogram Crest with Kbach Phka Chan */}
         <div className="flex flex-col items-center mb-4">
           <KbachPhkaChan size={36} className="mb-3" />
-          <RoyalMonogramSeal size="lg" monogram="ស • វ" />
+          <RoyalMonogramSeal size="lg" monogram="ច • ព" />
         </div>
 
         <h3 className="font-moul text-xl sm:text-2xl text-gold-bright mb-2 leading-relaxed">
@@ -68,7 +68,7 @@ export const FooterBlessing: React.FC<FooterBlessingProps> = ({ onReopenEnvelope
             <span>{bride.nameKhmer}</span>
           </p>
           <p className="font-mono text-[10px] text-pink-100/70 tracking-wider">
-            © 2026 {groom.nameEn.toUpperCase()} & {bride.nameEn.toUpperCase()} • PHNOM PENH, CAMBODIA
+            © 2027 {groom.nameEn.toUpperCase()} & {bride.nameEn.toUpperCase()} • TAKEO, CAMBODIA
           </p>
         </div>
       </div>
