@@ -26,10 +26,10 @@ export const FooterBlessing: React.FC<FooterBlessingProps> = ({ onReopenEnvelope
       </div>
 
       <div className="relative z-10 max-w-2xl mx-auto px-4">
-        {/* Monogram Crest with Kbach Phka Chan */}
+        {/* Couple Transparent Calligraphy Emblem with Kbach Phka Chan */}
         <div className="flex flex-col items-center mb-4">
           <KbachPhkaChan size={36} className="mb-3" />
-          <RoyalMonogramSeal size="lg" monogram="ច • ព" />
+          <RoyalMonogramSeal size="lg" variant="light" monogram="ភឹម ចំរើន & សុខ ពេជ្រសុម៉ាលី" />
         </div>
 
         <h3 className="font-moul text-xl sm:text-2xl text-gold-bright mb-2 leading-relaxed">

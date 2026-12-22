@@ -114,9 +114,9 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
         {/* Delicate Inner Border */}
         <div className="absolute inset-2.5 sm:inset-3.5 rounded-2xl border border-primary-200/50 pointer-events-none" />
 
-        {/* Royal Wax Seal Monogram Badge */}
-        <div className="flex justify-center -mt-1 mb-3">
-          <RoyalMonogramSeal size="sm" monogram="ច • ព" />
+        {/* Couple Transparent Calligraphy Emblem */}
+        <div className="flex justify-center mb-3">
+          <RoyalMonogramSeal size="sm" variant="dark" monogram="ភឹម ចំរើន & សុខ ពេជ្រសុម៉ាលី" />
         </div>
 
         {/* Card Content */}

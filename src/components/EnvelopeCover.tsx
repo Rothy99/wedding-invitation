@@ -306,12 +306,13 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
           />
         )}
 
-        {/* Central Royal Monogram Wax Seal Medal on Door Seam */}
+        {/* Central Transparent Calligraphy Emblem on Door Seam */}
         {firstScreenConfig.animation.showMonogramSeal && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none">
+          <div className="absolute top-[52%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none">
             <RoyalMonogramSeal
-              monogram={firstScreenConfig.branding.sealMonogram}
+              monogram="ភឹម ចំរើន & សុខ ពេជ្រសុម៉ាលី"
               size="md"
+              variant="light"
               isOpen={isOpen}
             />
           </div>
