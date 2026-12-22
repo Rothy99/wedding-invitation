@@ -69,7 +69,7 @@ export const KhmerHaoCheangArch: React.FC<{
         stroke="#7E550B"
         strokeWidth="1.5"
       />
-      <circle cx="160" cy="18" r="3" fill="#5C1221" />
+      <circle cx="160" cy="18" r="3" fill="#C2185B" />
 
       {/* Main Arch Frame - Left Flame Wing (ស្លាបកន្ទុយហង្សឆ្វេង) */}
       <path
@@ -114,7 +114,7 @@ export const KhmerHaoCheangArch: React.FC<{
       />
 
       {/* Center Lotus Medallion */}
-      <circle cx="160" cy="46" r="9" fill="#5C1221" stroke="#D4AF37" strokeWidth="2" />
+      <circle cx="160" cy="46" r="9" fill="#C2185B" stroke="#D4AF37" strokeWidth="2" />
       <circle cx="160" cy="46" r="4.5" fill="#FFEAA8" />
     </svg>
   );
@@ -266,7 +266,7 @@ export const RomduolFlower: React.FC<{
         strokeWidth="1.2"
       />
 
-      <circle cx="50" cy="48" r="4.5" fill="#5C1221" />
+      <circle cx="50" cy="48" r="4.5" fill="#C2185B" />
       <circle cx="50" cy="48" r="2.5" fill="#FFE8A3" />
     </svg>
   );

@@ -107,7 +107,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
       particleCount: 55,
       spread: 80,
       origin: { y: 0.62 },
-      colors: ['#D4AF37', '#FFF7D6', '#8E1B32', '#F5DE96', '#E4BF62', '#FFE58F'],
+      colors: ['#EC4899', '#F472B6', '#FBCFE8', '#D4AF37', '#FFF7D6', '#F5DE96'],
       disableForReducedMotion: true,
       zIndex: 9999,
     });
@@ -119,7 +119,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         angle: 60,
         spread: 50,
         origin: { x: 0.08, y: 0.55 },
-        colors: ['#D4AF37', '#F5DE96', '#FFFDF5'],
+        colors: ['#F472B6', '#FBCFE8', '#D4AF37', '#FFFDF5'],
         zIndex: 9999,
       });
       confetti({
@@ -127,7 +127,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         angle: 120,
         spread: 50,
         origin: { x: 0.92, y: 0.55 },
-        colors: ['#D4AF37', '#F5DE96', '#FFFDF5'],
+        colors: ['#F472B6', '#FBCFE8', '#D4AF37', '#FFFDF5'],
         zIndex: 9999,
       });
     }, 650);
@@ -188,7 +188,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
       }}
     >
       {/* Background Ambient Glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.18),transparent_70%)]" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[radial-gradient(circle_at_50%_40%,rgba(236,72,153,0.22),transparent_70%)]" />
 
       {/* Main First Page Card with Royal Double Door Unveiling Mechanism */}
       <div 
@@ -400,8 +400,8 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
             }}
             disabled={!isClosed}
             aria-label="បើកលិខិតអញ្ជើញ"
-            className={`relative w-full max-w-[250px] py-3.5 px-6 rounded-full bg-[#755A49]/95 hover:bg-[#8A6A56] active:scale-95 text-[#FFFBF2] font-kantumruy font-semibold text-sm sm:text-base border border-[#C5A880]/80 shadow-[0_10px_30px_rgba(0,0,0,0.7)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] ${
-              isPressed ? 'scale-95 ring-2 ring-gold-400' : 'animate-pulse-glow'
+            className={`relative w-full max-w-[250px] py-3.5 px-6 rounded-full bg-gradient-to-r from-[#D9427B] via-[#C22563] to-[#9E174E] hover:from-[#E5548B] hover:via-[#D43372] hover:to-[#B01F5A] active:scale-95 text-[#FFFBF5] font-kantumruy font-semibold text-sm sm:text-base border border-pink-200/80 shadow-[0_10px_30px_rgba(194,24,91,0.55),inset_0_1px_1.5px_rgba(255,255,255,0.35)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group hover:shadow-[0_0_28px_rgba(236,72,153,0.65)] ${
+              isPressed ? 'scale-95 ring-2 ring-pink-300' : 'animate-pulse-glow'
             } overflow-hidden`}
           >
             {/* Golden Progress Bar running inside the button */}

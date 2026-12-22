@@ -16,7 +16,7 @@ export const FooterBlessing: React.FC<FooterBlessingProps> = ({ onReopenEnvelope
   const { groom, bride } = weddingData.couple;
 
   return (
-    <footer className="relative rounded-3xl p-6 sm:p-12 bg-burgundy-950 text-gold-100 overflow-hidden text-center my-6 sm:my-8 border-2 border-gold-400/50 shadow-royal w-full max-w-3xl mx-auto">
+    <footer className="relative rounded-3xl p-6 sm:p-12 bg-burgundy-gradient text-gold-100 overflow-hidden text-center my-6 sm:my-8 border-2 border-gold-400/50 shadow-royal w-full max-w-3xl mx-auto">
       {/* Traditional Khmer Diamond Lattice & Watermark Background */}
       <KhmerCardBackground patternOpacity={0.14} watermarkOpacity={0.08} watermarkSize="w-64 sm:w-80 h-64 sm:h-80" />
 
@@ -64,7 +64,7 @@ export const FooterBlessing: React.FC<FooterBlessingProps> = ({ onReopenEnvelope
         <div className="text-[11px] text-gold-300/70 font-kantumruy space-y-1">
           <p className="flex items-center justify-center gap-1.5 text-xs text-gold-300 font-medium">
             <span>{groom.nameKhmer}</span>
-            <Heart className="w-3.5 h-3.5 text-red-400 fill-red-400" />
+            <Heart className="w-3.5 h-3.5 text-pink-300 fill-pink-300" />
             <span>{bride.nameKhmer}</span>
           </p>
           <p className="font-mono text-[10px] text-gold-400/60 tracking-wider">

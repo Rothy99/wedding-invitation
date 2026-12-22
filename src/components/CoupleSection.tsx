@@ -62,7 +62,7 @@ export const CoupleSection: React.FC = () => {
             <div className="relative overflow-hidden flex flex-col items-center justify-between p-2.5 sm:p-4 md:p-5 rounded-2xl bg-black/45 backdrop-blur-md border border-gold-400/40 border-t-white/35 shadow-[0_12px_30px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300">
               <div className="relative z-10 flex flex-col items-center w-full">
                 {/* Royal Maroon Pill Badge */}
-                <span className="inline-block px-2.5 sm:px-4 py-1 rounded-full bg-[#3B0712] border border-amber-400/90 text-[#FFF7E8] text-[10px] sm:text-xs md:text-sm font-bold mb-2 shadow-[0_2px_8px_rgba(59,7,18,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)]">
+                <span className="inline-block px-2.5 sm:px-4 py-1 rounded-full bg-gradient-to-r from-[#C82867] to-[#9D174D] border border-pink-200/80 text-[#FFF7FA] text-[10px] sm:text-xs md:text-sm font-bold mb-2 shadow-[0_2px_10px_rgba(194,24,91,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)]">
                   មាតាបិតាខាងកូនប្រុស
                 </span>
 
@@ -92,7 +92,7 @@ export const CoupleSection: React.FC = () => {
             <div className="relative overflow-hidden flex flex-col items-center justify-between p-2.5 sm:p-4 md:p-5 rounded-2xl bg-black/45 backdrop-blur-md border border-gold-400/40 border-t-white/35 shadow-[0_12px_30px_rgba(0,0,0,0.55),inset_0_1px_1px_rgba(255,255,255,0.25)] transition-all duration-300">
               <div className="relative z-10 flex flex-col items-center w-full">
                 {/* Royal Maroon Pill Badge */}
-                <span className="inline-block px-2.5 sm:px-4 py-1 rounded-full bg-[#3B0712] border border-amber-400/90 text-[#FFF7E8] text-[10px] sm:text-xs md:text-sm font-bold mb-2 shadow-[0_2px_8px_rgba(59,7,18,0.5),inset_0_1px_1px_rgba(255,255,255,0.25)]">
+                <span className="inline-block px-2.5 sm:px-4 py-1 rounded-full bg-gradient-to-r from-[#C82867] to-[#9D174D] border border-pink-200/80 text-[#FFF7FA] text-[10px] sm:text-xs md:text-sm font-bold mb-2 shadow-[0_2px_10px_rgba(194,24,91,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)]">
                   មាតាបិតាខាងកូនស្រី
                 </span>
 

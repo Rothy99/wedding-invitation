@@ -19,26 +19,39 @@ export default {
           800: '#75510C',
           900: '#523706',
         },
+        primary: {
+          50: '#FFF1F6',
+          100: '#FFE0EC',
+          200: '#FFC2DA',
+          300: '#F994BC',
+          400: '#F1619B',
+          500: '#E23B7D', // Vibrant Wedding Rose Pink
+          600: '#CA2567', // Deep Rose Pink
+          700: '#B01B57', // Ceremonial Rose Pink
+          800: '#9A164C', // Royal Rose Pink
+          900: '#831843', // Deep Velvet Rose Pink
+          950: '#640E33', // Rich Berry-Rose Pink
+        },
         burgundy: {
-          50: '#FAF2F4',
-          100: '#F5E3E7',
-          200: '#ECC6CE',
-          300: '#DE9FA8',
-          400: '#C76A7D',
-          500: '#A83B52',
-          600: '#8E283E',
-          700: '#731A2D',
-          800: '#5C1221', // Deep ceremonial wedding burgundy
-          900: '#3D0914',
-          950: '#25040B',
+          50: '#FFF1F6',
+          100: '#FFE0EC',
+          200: '#FFC2DA',
+          300: '#F994BC',
+          400: '#F1619B',
+          500: '#E23B7D',
+          600: '#CA2567',
+          700: '#B01B57',
+          800: '#9A164C', // Primary Wedding Rose Pink
+          900: '#831843',
+          950: '#640E33',
         },
         cream: {
-          50: '#FFFEFA',
-          100: '#FFFDF5',
-          200: '#FAF6EA',
-          300: '#F4EED8',
-          400: '#ECE2C0',
-          500: '#DFD1A5',
+          50: '#FFFBFD',
+          100: '#FFF7FA',
+          200: '#FDF0F5',
+          300: '#F9E4EC',
+          400: '#F3D4E0',
+          500: '#E8BED0',
         }
       },
       fontFamily: {

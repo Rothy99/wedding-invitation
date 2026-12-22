@@ -56,7 +56,7 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
         <h1 
           className="font-moul text-3xl sm:text-4xl md:text-5xl text-burgundy-900 tracking-normal leading-[1.7] sm:leading-[1.8]"
           style={{
-            textShadow: '0 2px 4px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(92, 18, 33, 0.28)',
+            textShadow: '0 2px 4px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(194, 24, 91, 0.24)',
             letterSpacing: '0',
           }}
         >
@@ -95,7 +95,7 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
 
       {/* Formal Respectful Guest Address Card (Royal Wedding Card Parchment) */}
       <div 
-        className={`relative rounded-3xl bg-gradient-to-b from-[#FFFDF9]/92 via-[#FAF6ED]/88 to-[#F5EEDC]/90 backdrop-blur-md p-4 sm:p-8 border-2 border-gold-400/70 shadow-[0_15px_40px_-10px_rgba(74,7,19,0.22),0_4px_20px_rgba(212,175,55,0.25)] overflow-hidden transition-all duration-800 delay-350 ease-out ${
+        className={`relative rounded-3xl bg-gradient-to-b from-[#FFFDFD]/92 via-[#FFF6F9]/88 to-[#FCECF2]/90 backdrop-blur-md p-4 sm:p-8 border-2 border-gold-400/70 shadow-[0_15px_40px_-10px_rgba(154,22,76,0.18),0_4px_20px_rgba(212,175,55,0.22)] overflow-hidden transition-all duration-800 delay-350 ease-out ${
           isRevealed ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-[0.98]'
         }`}
       >

@@ -42,7 +42,7 @@
   }
 
   body {
-    background-color: #FAF5EB;
+    background-color: #FFF5F8;
     color: #382B22;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
@@ -104,10 +104,10 @@
 
 /* Authentic Khmer Silk Brocade Pattern (ក្រណាត់សូត្រហូលក្បាច់ផ្កាច័ន្ទ) */
 .bg-khmer-silk-pattern {
-  background-color: #FAF5EB;
+  background-color: #FFF5F8;
   background-image: 
-    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D4AF37' fill-opacity='0.045' fill-rule='evenodd'%3E%3Cpath d='M40 10 C36 22 28 28 16 32 C28 36 36 42 40 54 C44 42 52 36 64 32 C52 28 44 22 40 10 Z' /%3E%3Ccircle cx='40' cy='32' r='4' /%3E%3Ccircle cx='0' cy='0' r='2' /%3E%3Ccircle cx='80' cy='0' r='2' /%3E%3Ccircle cx='0' cy='80' r='2' /%3E%3Ccircle cx='80' cy='80' r='2' /%3E%3C/g%3E%3C/svg%3E");
+    radial-gradient(circle at 50% 50%, rgba(226, 59, 125, 0.05) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23E23B7D' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M40 10 C36 22 28 28 16 32 C28 36 36 42 40 54 C44 42 52 36 64 32 C52 28 44 22 40 10 Z' /%3E%3Ccircle cx='40' cy='32' r='4' /%3E%3Ccircle cx='0' cy='0' r='2' /%3E%3Ccircle cx='80' cy='0' r='2' /%3E%3Ccircle cx='0' cy='80' r='2' /%3E%3Ccircle cx='80' cy='80' r='2' /%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
@@ -132,8 +132,9 @@
   background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.04) 100%);
 }
 
-.bg-burgundy-gradient {
-  background: linear-gradient(145deg, #7A1429 0%, #520B1A 50%, #35050F 100%);
+.bg-burgundy-gradient,
+.bg-primary-gradient {
+  background: linear-gradient(145deg, #D63372 0%, #A91D56 52%, #7D123E 100%);
 }
 
 .border-gold-glow {
@@ -142,7 +143,7 @@
 }
 
 .shadow-royal {
-  box-shadow: 0 12px 35px -8px rgba(74, 7, 19, 0.25), 0 4px 12px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 12px 35px -8px rgba(154, 22, 76, 0.22), 0 4px 12px rgba(212, 175, 55, 0.16);
 }
 
 .shadow-gold-inner {
@@ -200,10 +201,10 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF6EE;
+  background: #FFF5F8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4AF37;
+  background: #D63372;
   border-radius: 9999px;
 }
 

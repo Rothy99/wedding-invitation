@@ -88,11 +88,11 @@ export const VenueMap: React.FC = () => {
 
         {/* Helpful Guest Transportation Badge */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-8 text-xs font-kantumruy text-stone-600">
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF6ED] border border-gold-300/50">
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-burgundy-50/80 border border-burgundy-200/70">
             <Car className="w-4 h-4 text-gold-600 flex-shrink-0" />
             <span>មានចំណតរថយន្ត និងម៉ូតូធំទូលាយ</span>
           </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF6ED] border border-gold-300/50">
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-burgundy-50/80 border border-burgundy-200/70">
             <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             <span>សន្តិសុខយាមកាមសុវត្ថិភាព ២៤ ម៉ោង</span>
           </div>

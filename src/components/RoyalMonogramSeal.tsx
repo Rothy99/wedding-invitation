@@ -71,7 +71,7 @@ export const RoyalMonogramSeal: React.FC<RoyalMonogramSealProps> = ({
       <div
         className={`relative ${sizeConfig.box} rounded-full flex items-center justify-center overflow-hidden border-2 border-gold-300/95 shadow-[0_8px_25px_rgba(0,0,0,0.7),0_0_15px_rgba(212,175,55,0.5),inset_0_1.5px_2px_rgba(255,255,255,0.4),inset_0_-1.5px_2px_rgba(0,0,0,0.6)]`}
         style={{
-          background: 'radial-gradient(circle at 34% 30%, #85172E 0%, #520917 55%, #2A030A 100%)',
+          background: 'radial-gradient(circle at 34% 30%, #F06292 0%, #C2185B 55%, #880E4F 100%)',
         }}
       >
         {/* Subtle Diagonal Specular Reflection (Glass/Lacquer 3D dome sheen) */}

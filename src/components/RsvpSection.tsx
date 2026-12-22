@@ -55,7 +55,7 @@ export const RsvpSection: React.FC = () => {
       particleCount: 80,
       spread: 70,
       origin: { y: 0.7 },
-      colors: ['#D4AF37', '#731A2D', '#F5DE96', '#22C55E'],
+      colors: ['#EC4899', '#F472B6', '#D4AF37', '#F5DE96', '#22C55E'],
     });
   };
 

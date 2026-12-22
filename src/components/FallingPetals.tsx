@@ -93,14 +93,14 @@ export const FallingPetals: React.FC = () => {
           ctx.globalAlpha = p.opacity;
 
           if (p.type === 'romduol_petal') {
-            // Khmer Romduol Golden Petal
+            // Romantic Rose Pink Petal
             ctx.beginPath();
             ctx.moveTo(0, -p.size);
             ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.5, p.size * 0.8, p.size * 0.8, 0, p.size * 1.2);
             ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.8, -p.size * 0.9, -p.size * 0.5, 0, -p.size);
-            ctx.fillStyle = 'rgba(238, 204, 118, 0.55)';
+            ctx.fillStyle = 'rgba(244, 143, 177, 0.65)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(184, 139, 34, 0.4)';
+            ctx.strokeStyle = 'rgba(216, 27, 96, 0.32)';
             ctx.lineWidth = 0.8;
             ctx.stroke();
           } else if (p.type === 'jasmine') {
@@ -171,11 +171,11 @@ export const FallingPetals: React.FC = () => {
         aria-label="Toggle falling petals"
         className={`fixed bottom-24 right-4 sm:bottom-24 sm:right-6 z-40 p-2.5 rounded-full border shadow-md transition-all duration-300 ${
           isEnabled
-            ? 'bg-white/85 border-gold-400 text-gold-600 hover:bg-gold-50 shadow-gold-400/20'
+            ? 'bg-white/90 border-primary-300 text-primary-600 hover:bg-primary-50 shadow-primary-400/25'
             : 'bg-white/60 border-stone-300 text-stone-400 opacity-60'
         }`}
       >
-        <Flower2 className={`w-4 h-4 ${isEnabled ? 'animate-spin-slow text-gold-500' : ''}`} />
+        <Flower2 className={`w-4 h-4 ${isEnabled ? 'animate-spin-slow text-primary-500' : ''}`} />
       </button>
     </>
   );

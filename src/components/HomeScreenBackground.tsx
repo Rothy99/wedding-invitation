@@ -62,9 +62,9 @@ export const HomeScreenBackground: React.FC<HomeScreenBackgroundProps> = ({ isEn
         />
       )}
 
-      {/* 2. SOFT AMBIENT ROYAL SILK TINT OVERLAY */}
+      {/* 2. SOFT AMBIENT BLUSH PINK SILK TINT OVERLAY */}
       <div 
-        className="absolute inset-0 bg-[#FAF5EB]"
+        className="absolute inset-0 bg-[#FFF5F8]"
         style={{
           opacity: overlay.tintOpacity,
           backdropFilter: overlay.blurPx > 0 ? `blur(${overlay.blurPx}px)` : undefined,
@@ -79,7 +79,7 @@ export const HomeScreenBackground: React.FC<HomeScreenBackgroundProps> = ({ isEn
 
       {/* 4. SUBTLE DEPTH VIGNETTE */}
       {overlay.showVignette && (
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF5EB]/35 via-transparent to-[#FAF5EB]/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF5F8]/35 via-transparent to-[#FFF5F8]/65" />
       )}
     </div>
   );

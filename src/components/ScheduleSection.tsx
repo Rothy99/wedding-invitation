@@ -65,7 +65,7 @@ export const ScheduleSection: React.FC = () => {
             onClick={() => setActiveTab('morning')}
             className={`w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-kantumruy text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === 'morning'
-                ? 'bg-[#3B0712] text-[#FFF7E8] shadow-[0_4px_16px_rgba(59,7,18,0.55),inset_0_1px_1px_rgba(255,255,255,0.25)] border border-amber-400/90 scale-[1.02]'
+                ? 'bg-gradient-to-r from-[#C82867] to-[#9D174D] text-[#FFF7FA] shadow-[0_4px_16px_rgba(194,24,91,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)] border border-pink-200/80 scale-[1.02]'
                 : 'bg-white text-stone-800 hover:text-burgundy-950 border border-stone-200/90 hover:border-gold-300 shadow-sm'
             }`}
           >
@@ -77,7 +77,7 @@ export const ScheduleSection: React.FC = () => {
             onClick={() => setActiveTab('evening')}
             className={`w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-kantumruy text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === 'evening'
-                ? 'bg-[#3B0712] text-[#FFF7E8] shadow-[0_4px_16px_rgba(59,7,18,0.55),inset_0_1px_1px_rgba(255,255,255,0.25)] border border-amber-400/90 scale-[1.02]'
+                ? 'bg-gradient-to-r from-[#C82867] to-[#9D174D] text-[#FFF7FA] shadow-[0_4px_16px_rgba(194,24,91,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)] border border-pink-200/80 scale-[1.02]'
                 : 'bg-white text-stone-800 hover:text-burgundy-950 border border-stone-200/90 hover:border-gold-300 shadow-sm'
             }`}
           >

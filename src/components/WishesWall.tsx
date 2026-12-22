@@ -92,7 +92,7 @@ export const WishesWall: React.FC = () => {
       particleCount: 50,
       spread: 60,
       origin: { y: 0.8 },
-      colors: ['#D4AF37', '#8E1B32', '#F5DE96'],
+      colors: ['#EC4899', '#F472B6', '#D4AF37', '#F5DE96'],
     });
   };
 
