@@ -116,8 +116,8 @@ export interface FirstScreenConfig {
 }
 
 export const firstScreenConfig: FirstScreenConfig = {
-  // 'match_background' follows the backgroundConfig video background automatically
-  type: 'match_background',
+  // 'image' displays the custom pre-wedding portrait on the first page
+  type: 'image',
 
   // Configurable countdown duration (changed to 10s as requested)
   duration: {
@@ -126,7 +126,7 @@ export const firstScreenConfig: FirstScreenConfig = {
     autoOpenEnabled: true,
   },
 
-  // Audio options ensuring the video plays with its music!
+  // Audio options ensuring the background video plays with its music!
   audio: {
     playMusic: true,
     volume: 1.0,
@@ -142,9 +142,10 @@ export const firstScreenConfig: FirstScreenConfig = {
   },
 
   image: {
-    url: '/couple_angkor.jpg?v=2',
+    // Web-optimized copy of public/IMG_4837.JPG (1440x2160, ~459KB for instant mobile load)
+    url: '/first_screen_cover.jpg',
     alt: 'សិរីសួស្តីអាពាហ៍ពិពាហ៍ សុទ្ធា & សុខវត្ដី',
-    objectPosition: 'center 25%',
+    objectPosition: 'center 15%',
   },
 
   animation: {

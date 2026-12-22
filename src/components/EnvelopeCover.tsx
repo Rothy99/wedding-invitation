@@ -230,13 +230,15 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
               <img
                 src={media.url}
                 alt={media.alt || ''}
+                loading="eager"
+                decoding="sync"
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                style={{ objectPosition: media.objectPosition || 'center 25%' }}
+                style={{ objectPosition: media.objectPosition || 'center 15%' }}
               />
             )}
             {/* Ambient Top & Bottom Vignettes */}
-            <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/80 via-black/45 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-black/85 via-black/50 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none" />
           </div>
 
           {/* Right edge of left door: gold rim light */}
@@ -274,13 +276,15 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
               <img
                 src={media.url}
                 alt={media.alt || ''}
+                loading="eager"
+                decoding="sync"
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-                style={{ objectPosition: media.objectPosition || 'center 25%' }}
+                style={{ objectPosition: media.objectPosition || 'center 15%' }}
               />
             )}
             {/* Ambient Top & Bottom Vignettes */}
-            <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/80 via-black/45 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-black/85 via-black/50 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/35 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none" />
           </div>
 
           {/* Left edge of right door: gold rim light */}
@@ -317,34 +321,34 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         {/* TOP HEADER BRANDING (Floats upward smoothly upon opening) */}
         {/* ========================================================= */}
         <div 
-          className={`relative z-30 pt-7 sm:pt-8 px-6 text-center flex flex-col items-center pointer-events-none transition-all duration-1000 ease-out ${
+          className={`relative z-30 pt-4 sm:pt-5 px-5 text-center flex flex-col items-center pointer-events-none transition-all duration-1000 ease-out ${
             isOpen ? '-translate-y-12 opacity-0' : 'translate-y-0 opacity-100'
           }`}
         >
-          <div className="flex items-center justify-center mb-1.5">
-            <KbachPhkaChan size={26} />
+          <div className="flex items-center justify-center mb-1">
+            <KbachPhkaChan size={20} />
           </div>
 
-          <span className="text-[10px] sm:text-xs font-kantumruy font-medium tracking-[0.22em] text-gold-300 uppercase drop-shadow">
+          <span className="text-[9px] sm:text-[11px] font-kantumruy font-medium tracking-[0.22em] text-gold-300 uppercase drop-shadow">
             {firstScreenConfig.branding.badgeText}
           </span>
 
           <h1 
-            className="font-moul text-xl sm:text-2xl text-white mt-1.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(212,175,55,0.4)] tracking-normal leading-[1.7]"
+            className="font-moul text-lg sm:text-2xl text-white mt-0.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(212,175,55,0.4)] tracking-normal leading-[1.55]"
             style={{ letterSpacing: '0' }}
           >
             {weddingData.event.titleKhmer}
           </h1>
 
           <p 
-            className="font-moul text-sm sm:text-base text-gold-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] tracking-normal mt-0.5 leading-relaxed"
+            className="font-moul text-xs sm:text-base text-gold-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] tracking-normal leading-snug"
             style={{ letterSpacing: '0' }}
           >
             {groom.nameKhmer} 🤍 {bride.nameKhmer}
           </p>
 
           {/* Date Tag (Solar & Khmer Lunar Format) */}
-          <div className="flex flex-col items-center gap-1 mt-2">
+          <div className="flex flex-col items-center gap-0.5 mt-1.5">
             <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/45 border border-gold-400/40 text-gold-200 text-[10px] sm:text-[11px] font-kantumruy backdrop-blur-sm shadow-md">
               <span>{firstScreenConfig.branding.dateTextKhmer}</span>
               <span className="text-gold-400/60">•</span>
@@ -418,7 +422,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
           {/* 5-Second Automatic Countdown Badge */}
           <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 border border-gold-400/40 text-gold-200 text-[11px] font-kantumruy mt-1.5 backdrop-blur-sm shadow-md pointer-events-none">
             <Clock className="w-3 h-3 text-gold-300 animate-pulse flex-shrink-0" />
-            <span>បើកស្វ័យប្រវត្តិក្នង <strong className="text-gold-300 font-moul text-xs">{toKhmerDigits(countdown)}</strong> វិនាទី</span>
+            <span>បើកស្វ័យប្រវត្តិក្នុង <strong className="text-gold-300 font-moul text-xs">{toKhmerDigits(countdown)}</strong> វិនាទី</span>
             <Sparkles className="w-2.5 h-2.5 text-gold-400 ml-0.5" />
           </div>
         </div>
