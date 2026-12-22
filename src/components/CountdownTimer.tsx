@@ -53,70 +53,70 @@ export const CountdownTimer: React.FC = () => {
 
   return (
     <section className="relative my-6 sm:my-8 w-full max-w-3xl mx-auto">
-      <div className="relative rounded-3xl bg-burgundy-gradient text-gold-100 p-4 sm:p-10 shadow-royal border border-gold-400/50 overflow-hidden text-center">
+      <div className="relative rounded-3xl bg-primary-gradient text-white p-5 sm:p-10 shadow-royal border border-pink-200/40 overflow-hidden text-center">
         
-        {/* Traditional Khmer Diamond Lattice & Watermark Background */}
-        <KhmerCardBackground patternOpacity={0.18} watermarkOpacity={0.10} watermarkSize="w-64 sm:w-80 h-64 sm:h-80" />
+        {/* Subtle Embossed Khmer Silk Watermark */}
+        <KhmerCardBackground patternOpacity={0.08} watermarkOpacity={0.06} watermarkSize="w-64 sm:w-80 h-64 sm:h-80" />
 
         {/* Corner Ornaments */}
-        <KhmerCorner className="absolute khmer-corner-tl text-gold-400/70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-tr text-gold-400/70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-bl text-gold-400/70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-br text-gold-400/70" size={36} />
+        <KhmerCorner className="absolute khmer-corner-tl text-gold-300/65" size={34} />
+        <KhmerCorner className="absolute khmer-corner-tr text-gold-300/65" size={34} />
+        <KhmerCorner className="absolute khmer-corner-bl text-gold-300/65" size={34} />
+        <KhmerCorner className="absolute khmer-corner-br text-gold-300/65" size={34} />
 
         {/* Date Headers with Kbach Phka Chan */}
         <div className="relative z-10 flex flex-col items-center">
-          <KbachPhkaChan size={40} className="mb-2" />
+          <KbachPhkaChan size={36} className="mb-2" />
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs sm:text-sm mb-3">
-            <Calendar className="w-3.5 h-3.5 text-gold-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-pink-200/40 text-pink-50 text-xs sm:text-sm mb-3 backdrop-blur-sm">
+            <Calendar className="w-3.5 h-3.5 text-gold-300" />
             <span>កាលបរិច្ឆេទនៃថ្ងៃមង្គល</span>
           </div>
 
-          <h3 className="font-moul text-2xl sm:text-3xl text-gold-bright tracking-normal mb-1 leading-relaxed">
+          <h3 className="font-moul text-2xl sm:text-3xl text-gold-bright tracking-normal mb-1.5 leading-relaxed">
             {weddingData.event.solarDateKhmer}
           </h3>
-          <p className="text-xs sm:text-sm text-gold-200/90 font-kantumruy leading-relaxed">
+          <p className="text-xs sm:text-sm text-pink-50 font-kantumruy leading-relaxed">
             {weddingData.event.lunarDateKhmer}
           </p>
-          <p className="text-xs text-gold-300/60 font-mono mt-0.5 tracking-wider">
+          <p className="text-xs text-pink-100/80 font-mono mt-1 tracking-wider">
             {weddingData.event.dateEn}
           </p>
         </div>
 
         {/* Live Countdown Display */}
-        <div className="relative z-10 my-8">
-          <div className="flex items-center justify-center gap-2 text-gold-300/80 text-xs sm:text-sm mb-4">
-            <Clock className="w-4 h-4 text-gold-400 animate-pulse" />
+        <div className="relative z-10 mt-7 mb-2">
+          <div className="flex items-center justify-center gap-2 text-pink-100 text-xs sm:text-sm mb-4">
+            <Clock className="w-4 h-4 text-gold-300 animate-pulse" />
             <span>រាប់ថយក្រោយឆ្ពោះទៅកាន់ថ្ងៃពិសេស</span>
           </div>
 
-          <div className="grid grid-cols-4 gap-1.5 sm:gap-4 max-w-lg mx-auto">
+          <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
             {timerCards.map((card, idx) => (
               <div
                 key={idx}
-                className="relative rounded-xl sm:rounded-2xl bg-burgundy-950/85 border border-gold-400/50 p-2 sm:p-4 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center transition-all duration-300 hover:scale-105 hover:border-gold-300 group"
+                className="relative rounded-xl sm:rounded-2xl bg-primary-950/65 backdrop-blur-sm border border-pink-200/35 p-2.5 sm:p-4 shadow-[inset_0_2px_8px_rgba(0,0,0,0.3)] flex flex-col items-center justify-center transition-all duration-300 hover:scale-105 hover:border-gold-300/80 group"
               >
                 {/* Khmer Numeral */}
-                <span className="font-moul text-xl sm:text-3xl md:text-4xl text-gold-bright drop-shadow leading-none">
+                <span className="font-moul text-xl sm:text-3xl md:text-4xl text-gold-bright leading-none">
                   {toKhmerDigits(card.value < 10 ? `0${card.value}` : card.value)}
                 </span>
                 
                 {/* Western Numeral (compact) */}
-                <span className="text-[10px] sm:text-xs text-gold-400/70 font-mono mt-0.5">
+                <span className="text-[10px] sm:text-xs text-pink-100/75 font-mono mt-1">
                   ({card.value < 10 ? `0${card.value}` : card.value})
                 </span>
 
                 {/* Labels */}
-                <span className="text-xs sm:text-sm font-kantumruy text-gold-200 font-semibold mt-1">
+                <span className="text-xs sm:text-sm font-kantumruy text-white font-semibold mt-1">
                   {card.labelKhmer}
                 </span>
-                <span className="text-[9px] sm:text-[10px] text-gold-300/50 uppercase tracking-wider">
+                <span className="text-[9px] sm:text-[10px] text-pink-100/70 uppercase tracking-wider">
                   {card.labelEn}
                 </span>
 
                 {/* Subtle Glow Dot */}
-                <div className="absolute top-1.5 right-1.5 w-1 h-1 rounded-full bg-gold-400/40 group-hover:bg-gold-300 animate-ping" />
+                <div className="absolute top-1.5 right-1.5 w-1 h-1 rounded-full bg-gold-300/60 group-hover:bg-gold-200 animate-ping" />
               </div>
             ))}
           </div>

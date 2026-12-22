@@ -19,7 +19,7 @@ export const ScheduleSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'morning' | 'evening'>('morning');
 
   const getIcon = (iconName: string) => {
-    const iconClass = "w-5 h-5 text-gold-500";
+    const iconClass = "w-5 h-5 text-primary-600";
     switch (iconName) {
       case 'coffee': return <Coffee className={iconClass} />;
       case 'gift': return <Gift className={iconClass} />;
@@ -37,39 +37,39 @@ export const ScheduleSection: React.FC = () => {
 
   return (
     <section className="relative my-6 sm:my-8 w-full max-w-3xl mx-auto">
-      <div className="relative rounded-3xl bg-white/88 backdrop-blur-md border border-gold-400/60 p-4 sm:p-10 shadow-royal overflow-hidden">
-        {/* Authentic Khmer Silk Brocade & Watermark Background */}
-        <KhmerCardBackground patternOpacity={0.18} watermarkOpacity={0.10} watermarkSize="w-72 sm:w-96 h-72 sm:h-96" />
+      <div className="relative rounded-3xl card-luxury-light p-5 sm:p-10 overflow-hidden">
+        {/* Subtle Embossed Khmer Silk Watermark */}
+        <KhmerCardBackground patternOpacity={0.05} watermarkOpacity={0.04} watermarkSize="w-72 sm:w-96 h-72 sm:h-96" />
         
         {/* Corner Motifs */}
-        <KhmerCorner className="absolute khmer-corner-tl text-gold-500 opacity-70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-tr text-gold-500 opacity-70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-bl text-gold-500 opacity-70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-br text-gold-500 opacity-70" size={36} />
+        <KhmerCorner className="absolute khmer-corner-tl text-gold-500 opacity-55" size={34} />
+        <KhmerCorner className="absolute khmer-corner-tr text-gold-500 opacity-55" size={34} />
+        <KhmerCorner className="absolute khmer-corner-bl text-gold-500 opacity-55" size={34} />
+        <KhmerCorner className="absolute khmer-corner-br text-gold-500 opacity-55" size={34} />
 
         {/* Section Title */}
         <div className="text-center relative z-10 mb-6 flex flex-col items-center">
-          <KbachPhkaChan size={38} className="mb-2" />
-          <span className="text-xs uppercase tracking-widest text-gold-600 font-semibold">
+          <KbachPhkaChan size={34} className="mb-2" />
+          <span className="text-[11px] uppercase tracking-widest text-primary-600 font-semibold">
             Wedding Program
           </span>
-          <h2 className="font-moul text-2xl sm:text-3xl text-burgundy-900 mt-1">
+          <h2 className="font-moul text-xl sm:text-3xl text-primary-900 mt-1 leading-[1.6]">
             កម្មវិធីសិរីមង្គលអាពាហ៍ពិពាហ៍
           </h2>
-          <KhmerDivider className="my-4" />
+          <KhmerDivider className="my-3.5" />
         </div>
 
-        {/* Tab Switcher: Morning vs Evening (Luxury Royal Pill Dock matching screenshot) */}
+        {/* Tab Switcher: Morning vs Evening */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mb-8 relative z-10 w-full max-w-lg mx-auto">
           <button
             onClick={() => setActiveTab('morning')}
             className={`w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-kantumruy text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === 'morning'
-                ? 'bg-gradient-to-r from-[#C82867] to-[#9D174D] text-[#FFF7FA] shadow-[0_4px_16px_rgba(194,24,91,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)] border border-pink-200/80 scale-[1.02]'
-                : 'bg-white text-stone-800 hover:text-burgundy-950 border border-stone-200/90 hover:border-gold-300 shadow-sm'
+                ? 'btn-primary-pink border border-pink-200/80 scale-[1.02]'
+                : 'bg-white text-stone-700 hover:text-primary-800 border border-primary-200/80 hover:border-primary-300 shadow-sm'
             }`}
           >
-            <Sun className={`w-4 h-4 flex-shrink-0 ${activeTab === 'morning' ? 'text-amber-400' : 'text-amber-500'}`} />
+            <Sun className={`w-4 h-4 flex-shrink-0 ${activeTab === 'morning' ? 'text-gold-200' : 'text-primary-500'}`} />
             <span>កម្មវិធីពេលព្រឹក (ពិធីប្រពៃណី)</span>
           </button>
 
@@ -77,11 +77,11 @@ export const ScheduleSection: React.FC = () => {
             onClick={() => setActiveTab('evening')}
             className={`w-full sm:w-auto flex-1 flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-kantumruy text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === 'evening'
-                ? 'bg-gradient-to-r from-[#C82867] to-[#9D174D] text-[#FFF7FA] shadow-[0_4px_16px_rgba(194,24,91,0.45),inset_0_1px_1px_rgba(255,255,255,0.3)] border border-pink-200/80 scale-[1.02]'
-                : 'bg-white text-stone-800 hover:text-burgundy-950 border border-stone-200/90 hover:border-gold-300 shadow-sm'
+                ? 'btn-primary-pink border border-pink-200/80 scale-[1.02]'
+                : 'bg-white text-stone-700 hover:text-primary-800 border border-primary-200/80 hover:border-primary-300 shadow-sm'
             }`}
           >
-            <Moon className={`w-4 h-4 flex-shrink-0 ${activeTab === 'evening' ? 'text-amber-400' : 'text-[#5D5FEF]'}`} />
+            <Moon className={`w-4 h-4 flex-shrink-0 ${activeTab === 'evening' ? 'text-gold-200' : 'text-primary-500'}`} />
             <span>កម្មវិធីពេលល្ងាច (ពិសាភោជនាហារ)</span>
           </button>
         </div>
@@ -89,23 +89,23 @@ export const ScheduleSection: React.FC = () => {
         {/* Timeline List */}
         <div className="relative z-10 max-w-2xl mx-auto">
           {/* Vertical Connecting Line */}
-          <div className="absolute left-5 sm:left-8 top-4 bottom-4 w-0.5 bg-gradient-to-b from-gold-400 via-burgundy-500 to-gold-400 opacity-40" />
+          <div className="absolute left-5 sm:left-8 top-4 bottom-4 w-0.5 bg-gradient-to-b from-primary-300 via-primary-400 to-primary-200 opacity-50" />
 
-          <div className="space-y-5 sm:space-y-6">
+          <div className="space-y-4 sm:space-y-5">
             {currentSchedule.map((item, index) => (
               <div 
                 key={index} 
-                className="relative flex items-start gap-3 sm:gap-6 group"
+                className="relative flex items-start gap-3 sm:gap-5 group"
               >
                 {/* Timeline Icon Node */}
-                <div className="relative z-10 flex-shrink-0 w-10 h-10 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-cream-50 border-2 border-gold-400 shadow-md flex items-center justify-center group-hover:scale-105 group-hover:border-burgundy-700 transition-all duration-300">
+                <div className="relative z-10 flex-shrink-0 w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-primary-50 border border-primary-200 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:border-primary-400 transition-all duration-300">
                   {getIcon(item.iconName)}
                 </div>
 
                 {/* Content Box */}
-                <div className="flex-1 bg-cream-50/70 rounded-2xl p-4 sm:p-5 border border-gold-300/40 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex-1 bg-white/95 rounded-2xl p-4 sm:p-5 border border-primary-100/90 shadow-sm hover:shadow-md transition-shadow">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-burgundy-900 text-gold-200 text-xs font-semibold font-kantumruy">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-primary-800 text-pink-50 text-xs font-semibold font-kantumruy">
                       {item.timeKhmer}
                     </span>
                     <span className="text-[11px] text-stone-400 font-mono">
@@ -113,7 +113,7 @@ export const ScheduleSection: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-moul text-base sm:text-lg text-burgundy-900">
+                  <h3 className="font-moul text-base sm:text-lg text-primary-900 leading-relaxed">
                     {item.titleKhmer}
                   </h3>
                   <p className="text-xs text-stone-500 font-light italic mb-1.5">

@@ -101,11 +101,11 @@ export const App: React.FC = () => {
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="ឡើងទៅលើ"
         title="ឡើងទៅលើ (Scroll to Top)"
-        className={`fixed bottom-6 left-4 sm:bottom-6 sm:left-6 z-40 p-3 rounded-full bg-white/95 border border-gold-400/80 text-burgundy-950 shadow-lg hover:bg-gold-50 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${
+        className={`fixed bottom-6 left-4 sm:bottom-6 sm:left-6 z-40 p-3 rounded-full bg-white/95 border border-primary-200 text-primary-900 shadow-lg hover:bg-primary-50 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer ${
           showScrollTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-6 pointer-events-none'
         }`}
       >
-        <ChevronUp className="w-5 h-5 text-burgundy-900" />
+        <ChevronUp className="w-5 h-5 text-primary-700" />
       </button>
 
       {/* Main Wedding Invitation Ceremony View - Cinematic Entrance with GPU Release */}

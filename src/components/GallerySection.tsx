@@ -51,28 +51,28 @@ export const GallerySection: React.FC = () => {
 
   return (
     <section className="relative my-6 sm:my-8 w-full max-w-3xl mx-auto">
-      <div className="relative rounded-3xl bg-white/88 backdrop-blur-md border border-gold-400/60 p-4 sm:p-10 shadow-royal overflow-hidden">
+      <div className="relative rounded-3xl card-luxury-light p-5 sm:p-10 overflow-hidden">
         
-        {/* Khmer Traditional Diamond Lattice & Watermark Background */}
-        <KhmerCardBackground patternOpacity={0.16} watermarkOpacity={0.08} watermarkSize="w-72 sm:w-96 h-72 sm:h-96" />
+        {/* Subtle Embossed Khmer Silk Watermark */}
+        <KhmerCardBackground patternOpacity={0.05} watermarkOpacity={0.04} watermarkSize="w-72 sm:w-96 h-72 sm:h-96" />
 
         {/* Corner Motifs */}
-        <KhmerCorner className="absolute khmer-corner-tl text-gold-500 opacity-70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-tr text-gold-500 opacity-70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-bl text-gold-500 opacity-70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-br text-gold-500 opacity-70" size={36} />
+        <KhmerCorner className="absolute khmer-corner-tl text-gold-500 opacity-55" size={34} />
+        <KhmerCorner className="absolute khmer-corner-tr text-gold-500 opacity-55" size={34} />
+        <KhmerCorner className="absolute khmer-corner-bl text-gold-500 opacity-55" size={34} />
+        <KhmerCorner className="absolute khmer-corner-br text-gold-500 opacity-55" size={34} />
 
         {/* Title */}
         <div className="text-center relative z-10 mb-6 flex flex-col items-center">
-          <KbachPhkaChan size={38} className="mb-2" />
-          <span className="text-xs uppercase tracking-widest text-gold-600 font-semibold flex items-center justify-center gap-1.5">
+          <KbachPhkaChan size={34} className="mb-2" />
+          <span className="text-[11px] uppercase tracking-widest text-primary-600 font-semibold flex items-center justify-center gap-1.5">
             <ImageIcon className="w-3.5 h-3.5" />
             <span>Memories & Moments</span>
           </span>
-          <h2 className="font-moul text-2xl sm:text-3xl text-burgundy-900 mt-1">
+          <h2 className="font-moul text-xl sm:text-3xl text-primary-900 mt-1 leading-[1.6]">
             កម្រងរូបភាពអនុស្សាវរីយ៍
           </h2>
-          <KhmerDivider className="my-4" />
+          <KhmerDivider className="my-3.5" />
         </div>
 
         {/* Photos Grid */}
@@ -82,7 +82,7 @@ export const GallerySection: React.FC = () => {
               <div
                 key={index}
                 onClick={() => openLightbox(index)}
-                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-gold-400/50 shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-stone-900"
+                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-primary-200/80 shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-primary-950"
               >
                 <img
                   src={photo.url}
@@ -93,18 +93,18 @@ export const GallerySection: React.FC = () => {
 
                 {/* Subtle Angkor Wat Badge on 1st Photo */}
                 {index === 0 && (
-                  <div className="absolute top-2.5 left-2.5 z-20 px-2 py-0.5 rounded-full bg-burgundy-950/95 border border-gold-400/60 text-gold-300 text-[10px] font-kantumruy flex items-center gap-1 shadow-md">
-                    <Sparkles className="w-2.5 h-2.5 text-gold-400" />
+                  <div className="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full bg-primary-900/90 border border-pink-200/60 text-white text-[10px] font-kantumruy flex items-center gap-1 shadow-md backdrop-blur-sm">
+                    <Sparkles className="w-2.5 h-2.5 text-gold-300" />
                     <span>Angkor Wat</span>
                   </div>
                 )}
 
                 {/* Hover overlay with zoom icon & Khmer caption */}
-                <div className="absolute inset-0 bg-gradient-to-t from-burgundy-950/85 via-burgundy-950/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-center">
-                  <div className="w-8 h-8 rounded-full bg-gold-500/90 text-burgundy-950 flex items-center justify-center mx-auto mb-2 shadow-sm">
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-center">
+                  <div className="w-8 h-8 rounded-full bg-white/95 text-primary-800 flex items-center justify-center mx-auto mb-2 shadow-sm">
                     <ZoomIn className="w-4 h-4" />
                   </div>
-                  <p className="text-gold-200 text-xs font-kantumruy font-medium line-clamp-1 drop-shadow">
+                  <p className="text-white text-xs font-kantumruy font-medium line-clamp-1">
                     {photo.captionKhmer}
                   </p>
                 </div>

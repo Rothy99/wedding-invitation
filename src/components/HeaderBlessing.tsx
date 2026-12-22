@@ -27,9 +27,9 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
 
   return (
     <header className="relative pt-4 sm:pt-8 text-center w-full max-w-3xl mx-auto">
-      {/* Radiant Angkor Sunrise Backdrop Flare */}
+      {/* Soft Luminous White-Blush Backdrop Halo for Clean Title Legibility */}
       <div 
-        className={`absolute top-0 left-1/2 -translate-x-1/2 w-80 h-44 bg-[radial-gradient(circle,rgba(212,175,55,0.22)_0%,transparent_70%)] rounded-full pointer-events-none transition-opacity duration-1000 ${
+        className={`absolute top-0 left-1/2 -translate-x-1/2 w-96 h-52 bg-[radial-gradient(circle,rgba(255,255,255,0.68)_0%,rgba(255,241,246,0.3)_55%,transparent_75%)] rounded-full pointer-events-none transition-opacity duration-1000 ${
           isRevealed ? 'opacity-100' : 'opacity-0'
         }`} 
       />
@@ -54,17 +54,20 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
         }`}
       >
         <h1 
-          className="font-moul text-3xl sm:text-4xl md:text-5xl text-burgundy-900 tracking-normal leading-[1.7] sm:leading-[1.8]"
+          className="font-moul text-3xl sm:text-4xl md:text-5xl text-primary-900 tracking-normal leading-[1.7] sm:leading-[1.8]"
           style={{
-            textShadow: '0 2px 4px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(194, 24, 91, 0.24)',
+            textShadow: '0 2px 10px rgba(255, 255, 255, 0.95), 0 4px 16px rgba(154, 22, 76, 0.18)',
             letterSpacing: '0',
           }}
         >
           {event.titleKhmer}
         </h1>
         <p 
-          className="font-moul text-lg sm:text-2xl text-gold-600 mt-1 tracking-normal drop-shadow-sm leading-relaxed"
-          style={{ letterSpacing: '0' }}
+          className="font-moul text-lg sm:text-2xl text-primary-700 mt-1 tracking-normal leading-relaxed"
+          style={{
+            textShadow: '0 1px 6px rgba(255, 255, 255, 0.9)',
+            letterSpacing: '0',
+          }}
         >
           លិខិតគោរពអញ្ជើញ
         </p>
@@ -72,19 +75,19 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
         {/* Auspicious Solar Date, Khmer Lunar Date & Venue Quick Badges */}
         <div className="flex flex-col items-center justify-center gap-2 mt-3.5 text-xs font-kantumruy px-2">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-gold-400/50 text-stone-800 shadow-sm">
-              <Calendar className="w-3.5 h-3.5 text-burgundy-800 flex-shrink-0" />
-              <span className="font-medium">{event.solarDateKhmer}</span>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-primary-200/90 text-primary-900 shadow-sm">
+              <Calendar className="w-3.5 h-3.5 text-primary-600 flex-shrink-0" />
+              <span className="font-semibold">{event.solarDateKhmer}</span>
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-gold-400/50 text-stone-800 shadow-sm">
-              <MapPin className="w-3.5 h-3.5 text-burgundy-800 flex-shrink-0" />
-              <span className="font-medium">{event.venueNameKhmer}</span>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-primary-200/90 text-primary-900 shadow-sm">
+              <MapPin className="w-3.5 h-3.5 text-primary-600 flex-shrink-0" />
+              <span className="font-semibold">{event.venueNameKhmer}</span>
             </div>
           </div>
 
           {/* Traditional Khmer Lunar Date Badge (ចន្ទគតិ) */}
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/95 border border-gold-400/50 text-burgundy-900 shadow-sm text-[11px] sm:text-xs">
-            <Moon className="w-3.5 h-3.5 text-gold-600 flex-shrink-0" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-primary-200/90 text-primary-800 shadow-sm text-[11px] sm:text-xs">
+            <Moon className="w-3.5 h-3.5 text-primary-500 flex-shrink-0" />
             <span className="font-medium text-center">{event.lunarDateKhmer}</span>
           </div>
         </div>
@@ -93,24 +96,23 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
       {/* Traditional Kbach Phka Chan & Filigree Divider */}
       <KhmerDivider className="my-5" />
 
-      {/* Formal Respectful Guest Address Card (Royal Wedding Card Parchment) */}
+      {/* Formal Respectful Guest Address Card (Clean Pearlescent Blush Card) */}
       <div 
-        className={`relative rounded-3xl bg-gradient-to-b from-[#FFFDFD]/92 via-[#FFF6F9]/88 to-[#FCECF2]/90 backdrop-blur-md p-4 sm:p-8 border-2 border-gold-400/70 shadow-[0_15px_40px_-10px_rgba(154,22,76,0.18),0_4px_20px_rgba(212,175,55,0.22)] overflow-hidden transition-all duration-800 delay-350 ease-out ${
+        className={`relative rounded-3xl card-luxury-light p-5 sm:p-9 overflow-hidden transition-all duration-800 delay-350 ease-out ${
           isRevealed ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-[0.98]'
         }`}
       >
-        {/* Authentic Khmer Silk Brocade & Watermark Background */}
-        <KhmerCardBackground patternOpacity={0.16} watermarkOpacity={0.08} watermarkSize="w-64 sm:w-80 h-64 sm:h-80" />
+        {/* Subtle Embossed Khmer Silk Watermark */}
+        <KhmerCardBackground patternOpacity={0.05} watermarkOpacity={0.04} watermarkSize="w-64 sm:w-80 h-64 sm:h-80" />
 
         {/* Intricate Khmer Corner Motifs */}
-        <KhmerCorner className="absolute khmer-corner-tl text-gold-500 opacity-80" size={34} />
-        <KhmerCorner className="absolute khmer-corner-tr text-gold-500 opacity-80" size={34} />
-        <KhmerCorner className="absolute khmer-corner-bl text-gold-500 opacity-80" size={34} />
-        <KhmerCorner className="absolute khmer-corner-br text-gold-500 opacity-80" size={34} />
+        <KhmerCorner className="absolute khmer-corner-tl text-gold-500 opacity-60" size={32} />
+        <KhmerCorner className="absolute khmer-corner-tr text-gold-500 opacity-60" size={32} />
+        <KhmerCorner className="absolute khmer-corner-bl text-gold-500 opacity-60" size={32} />
+        <KhmerCorner className="absolute khmer-corner-br text-gold-500 opacity-60" size={32} />
 
-        {/* Double Fine Inner Borders */}
-        <div className="absolute inset-2 sm:inset-3 rounded-2xl border border-gold-400/35 pointer-events-none" />
-        <div className="absolute inset-3 sm:inset-4 rounded-xl border border-gold-400/20 border-dashed pointer-events-none" />
+        {/* Delicate Inner Border */}
+        <div className="absolute inset-2.5 sm:inset-3.5 rounded-2xl border border-primary-200/50 pointer-events-none" />
 
         {/* Royal Wax Seal Monogram Badge */}
         <div className="flex justify-center -mt-1 mb-3">
@@ -118,11 +120,11 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
         </div>
 
         {/* Card Content */}
-        <div className="relative z-10 space-y-2">
+        <div className="relative z-10 space-y-2.5">
           {/* Personalized Guest Badge if provided */}
           {guestName && (
-            <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-burgundy-900 text-gold-200 border border-gold-400/70 shadow-sm text-xs sm:text-sm font-kantumruy font-bold mb-2 animate-fadeIn">
-              <UserCheck className="w-3.5 h-3.5 text-gold-400" />
+            <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-primary-pink border border-pink-200/70 text-xs sm:text-sm font-kantumruy font-bold mb-2 animate-fadeIn">
+              <UserCheck className="w-3.5 h-3.5 text-pink-100" />
               <span>សូមគោរពអញ្ជើញ៖ {guestName}</span>
             </div>
           )}
@@ -131,9 +133,9 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
             យើងខ្ញុំមានកិត្តិយសដ៏ខ្ពង់ខ្ពស់ សូមគោរពអញ្ជើញ
           </p>
 
-          <p className="font-kantumruy text-base sm:text-lg md:text-xl text-burgundy-900 font-bold leading-relaxed tracking-normal py-0.5">
+          <p className="font-kantumruy text-base sm:text-lg md:text-xl text-primary-900 font-bold leading-relaxed tracking-normal py-0.5">
             {guestName ? (
-              <span className="text-gold-gradient drop-shadow font-moul text-lg sm:text-xl">
+              <span className="font-moul text-lg sm:text-xl text-primary-800">
                 {guestName}
               </span>
             ) : (
@@ -146,14 +148,14 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
           </p>
 
           {/* Auspicious Khmer Four Blessings */}
-          <div className="pt-2 text-[11px] sm:text-xs text-gold-700 font-kantumruy font-medium tracking-normal">
+          <div className="pt-2 text-[11px] sm:text-xs text-primary-700 font-kantumruy font-semibold tracking-normal">
             ✧ អាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ ✧
           </div>
         </div>
 
         {/* Bottom Delicate Kbach Accent */}
-        <div className="flex justify-center mt-3 pt-1">
-          <KbachPhkaChan size={26} className="opacity-90" />
+        <div className="flex justify-center mt-3.5 pt-1">
+          <KbachPhkaChan size={24} className="opacity-85" />
         </div>
       </div>
 
@@ -172,11 +174,11 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
               window.scrollBy({ top: 480, behavior: 'smooth' });
             }
           }}
-          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-gold-50/95 active:scale-95 border-2 border-gold-400/60 text-gold-900 text-xs sm:text-sm font-kantumruy font-bold shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer hover:border-gold-500"
+          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/95 hover:bg-primary-50 active:scale-95 border border-primary-300/80 text-primary-800 text-xs sm:text-sm font-kantumruy font-bold shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer hover:border-primary-400"
           title="ចុចដើម្បីអូសចុះក្រោមដោយរលូន"
         >
           <span className="tracking-normal">អូសចុះក្រោមដើម្បីទស្សនា</span>
-          <ChevronDown className="w-4 h-4 text-gold-600 animate-bounce group-hover:text-gold-700 flex-shrink-0" />
+          <ChevronDown className="w-4 h-4 text-primary-600 animate-bounce group-hover:text-primary-700 flex-shrink-0" />
         </button>
       </div>
     </header>

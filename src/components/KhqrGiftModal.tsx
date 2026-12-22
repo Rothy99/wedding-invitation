@@ -18,35 +18,35 @@ export const KhqrGiftModal: React.FC = () => {
   return (
     <section className="relative my-6 sm:my-8 w-full max-w-3xl mx-auto">
       {/* Gift Card Banner */}
-      <div className="relative rounded-3xl bg-burgundy-gradient text-gold-100 p-6 sm:p-10 shadow-royal border border-gold-400/50 overflow-hidden text-center">
+      <div className="relative rounded-3xl bg-primary-gradient text-white p-6 sm:p-10 shadow-royal border border-pink-200/40 overflow-hidden text-center">
         
-        {/* Khmer Traditional Diamond Lattice & Watermark Background */}
-        <KhmerCardBackground patternOpacity={0.18} watermarkOpacity={0.10} watermarkSize="w-64 sm:w-80 h-64 sm:h-80" />
+        {/* Subtle Embossed Khmer Silk Watermark */}
+        <KhmerCardBackground patternOpacity={0.08} watermarkOpacity={0.06} watermarkSize="w-64 sm:w-80 h-64 sm:h-80" />
 
         {/* Corner Motifs */}
-        <KhmerCorner className="absolute khmer-corner-tl text-gold-400/70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-tr text-gold-400/70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-bl text-gold-400/70" size={36} />
-        <KhmerCorner className="absolute khmer-corner-br text-gold-400/70" size={36} />
+        <KhmerCorner className="absolute khmer-corner-tl text-gold-300/65" size={34} />
+        <KhmerCorner className="absolute khmer-corner-tr text-gold-300/65" size={34} />
+        <KhmerCorner className="absolute khmer-corner-bl text-gold-300/65" size={34} />
+        <KhmerCorner className="absolute khmer-corner-br text-gold-300/65" size={34} />
 
         <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center">
-          <KbachPhkaChan size={40} className="mb-2" />
-          <div className="w-14 h-14 rounded-2xl bg-gold-500/20 border border-gold-400/40 text-gold-300 flex items-center justify-center mx-auto mb-3">
-            <Gift className="w-7 h-7 text-gold-400 animate-bounce" />
+          <KbachPhkaChan size={36} className="mb-2" />
+          <div className="w-14 h-14 rounded-2xl bg-white/15 border border-pink-200/40 text-gold-200 flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+            <Gift className="w-7 h-7 text-gold-300 animate-bounce" />
           </div>
 
-          <h3 className="font-moul text-xl sm:text-2xl text-gold-bright mb-2">
+          <h3 className="font-moul text-xl sm:text-2xl text-gold-bright mb-2 leading-relaxed">
             ចំណងដៃសិរីមង្គល
           </h3>
-          <p className="text-xs sm:text-sm text-gold-200/90 font-kantumruy mb-6 leading-relaxed">
+          <p className="text-xs sm:text-sm text-pink-50/95 font-kantumruy mb-6 leading-relaxed">
             វត្តមានរបស់លោកអ្នក គឺជាកាដូដ៏មានតម្លៃបំផុតសម្រាប់យើងខ្ញុំ។ ប្រសិនបើលោកអ្នកមានបំណងចងដៃ ឬផ្ញើពរជ័យតាមរយៈ KHQR លោកអ្នកអាចស្កេនតាមរយៈ QR Code ខាងក្រោម។
           </p>
 
           <button
             onClick={() => setIsOpen(true)}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gold-gradient text-burgundy-950 font-bold font-kantumruy text-xs sm:text-sm shadow-lg hover:shadow-gold-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-pink-50 text-primary-900 font-bold font-kantumruy text-xs sm:text-sm shadow-lg border border-pink-100 hover:scale-105 active:scale-95 transition-all cursor-pointer"
           >
-            <QrCode className="w-5 h-5" />
+            <QrCode className="w-5 h-5 text-primary-600" />
             <span>ស្កេន KHQR ចងដៃ (Scan KHQR)</span>
           </button>
         </div>
