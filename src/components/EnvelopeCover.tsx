@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { Heart, Clock, Sparkles } from 'lucide-react';
+import { Heart, Clock, Sparkles, Calendar, MapPin, Moon, Music } from 'lucide-react';
 import { toKhmerDigits, weddingData } from '../config/weddingConfig';
 import { backgroundConfig } from '../config/backgroundConfig';
 import { firstScreenConfig, getFirstScreenMedia } from '../config/firstScreenConfig';
@@ -237,12 +237,12 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
               />
             )}
             {/* Ambient Top & Bottom Vignettes */}
-            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/35 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2A0917]/65 via-[#2A0917]/25 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#2A0917]/72 via-[#2A0917]/30 to-transparent pointer-events-none" />
           </div>
 
-          {/* Right edge of left door: gold rim light */}
-          <div className="absolute top-0 bottom-0 right-0 w-[1.5px] bg-gradient-to-b from-transparent via-gold-400 to-transparent shadow-[0_0_10px_rgba(212,175,55,0.9)]" />
+          {/* Right edge of left door: soft rose-pearl rim light */}
+          <div className="absolute top-0 bottom-0 right-0 w-[1px] bg-gradient-to-b from-transparent via-pink-200/75 to-transparent shadow-[0_0_8px_rgba(244,114,182,0.55)]" />
         </div>
 
         {/* ========================================================= */}
@@ -283,21 +283,21 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
               />
             )}
             {/* Ambient Top & Bottom Vignettes */}
-            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/75 via-black/35 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2A0917]/65 via-[#2A0917]/25 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#2A0917]/72 via-[#2A0917]/30 to-transparent pointer-events-none" />
           </div>
 
-          {/* Left edge of right door: gold rim light */}
-          <div className="absolute top-0 bottom-0 left-0 w-[1.5px] bg-gradient-to-b from-transparent via-gold-400 to-transparent shadow-[0_0_10px_rgba(212,175,55,0.9)]" />
+          {/* Left edge of right door: soft rose-pearl rim light */}
+          <div className="absolute top-0 bottom-0 left-0 w-[1px] bg-gradient-to-b from-transparent via-pink-200/75 to-transparent shadow-[0_0_8px_rgba(244,114,182,0.55)]" />
         </div>
 
         {/* ========================================================= */}
-        {/* RADIANT GOLDEN LIGHT BEAM (Bursts through center seam upon opening) */}
+        {/* RADIANT ROSE-PEARL LIGHT BEAM (Bursts through center seam upon opening) */}
         {/* ========================================================= */}
         {firstScreenConfig.animation.showLightBeam && (
           <div 
-            className={`absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 sm:w-16 bg-gradient-to-r from-transparent via-gold-200/50 via-white/80 to-transparent pointer-events-none z-25 transition-all ${
-              isOpen ? 'opacity-0 scale-x-[6]' : 'opacity-80 scale-x-100'
+            className={`absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 sm:w-16 bg-gradient-to-r from-transparent via-pink-200/45 via-white/80 to-transparent pointer-events-none z-25 transition-all ${
+              isOpen ? 'opacity-0 scale-x-[6]' : 'opacity-70 scale-x-100'
             }`}
             style={{
               transitionDuration: `${firstScreenConfig.animation.doorOpenDurationMs}ms`,
@@ -319,10 +319,10 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         )}
 
         {/* ========================================================= */}
-        {/* TOP HEADER BRANDING (Floats upward smoothly upon opening) */}
+        {/* TOP HEADER BRANDING (Consistent Pink & Pearl White Theme with Home) */}
         {/* ========================================================= */}
         <div 
-          className={`relative z-30 pt-4 sm:pt-5 px-5 text-center flex flex-col items-center pointer-events-none transition-all duration-1000 ease-out ${
+          className={`relative z-30 pt-3.5 sm:pt-5 px-3 sm:px-5 text-center flex flex-col items-center pointer-events-none transition-all duration-1000 ease-out ${
             isOpen ? '-translate-y-12 opacity-0' : 'translate-y-0 opacity-100'
           }`}
         >
@@ -330,35 +330,47 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
             <KbachPhkaChan size={20} />
           </div>
 
-          <span className="text-[9px] sm:text-[11px] font-kantumruy font-medium tracking-[0.22em] text-gold-300 uppercase drop-shadow">
+          <span className="text-[9px] sm:text-[11px] font-kantumruy font-semibold tracking-[0.22em] text-pink-200 uppercase drop-shadow-[0_1px_4px_rgba(42,9,23,0.75)]">
             {firstScreenConfig.branding.badgeText}
           </span>
 
           <h1 
-            className="font-moul text-lg sm:text-2xl text-white mt-0.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95),0_0_20px_rgba(212,175,55,0.4)] tracking-normal leading-[1.55]"
-            style={{ letterSpacing: '0' }}
+            className="font-moul text-lg sm:text-2xl text-white mt-0.5 tracking-normal leading-[1.55]"
+            style={{
+              textShadow: '0 2px 10px rgba(131, 24, 67, 0.65), 0 1px 4px rgba(0, 0, 0, 0.5)',
+              letterSpacing: '0',
+            }}
           >
             {weddingData.event.titleKhmer}
           </h1>
 
           <p 
-            className="font-moul text-xs sm:text-base text-gold-300 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] tracking-normal leading-snug"
-            style={{ letterSpacing: '0' }}
+            className="font-moul text-xs sm:text-sm text-pink-100 tracking-normal leading-snug"
+            style={{
+              textShadow: '0 1px 6px rgba(42, 9, 23, 0.8)',
+              letterSpacing: '0',
+            }}
           >
             {groom.nameKhmer} 🤍 {bride.nameKhmer}
           </p>
 
-          {/* Date Tag (Solar & Khmer Lunar Format) */}
-          <div className="flex flex-col items-center gap-0.5 mt-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/45 border border-gold-400/40 text-gold-200 text-[10px] sm:text-[11px] font-kantumruy backdrop-blur-sm shadow-md">
-              <span>{firstScreenConfig.branding.dateTextKhmer}</span>
-              <span className="text-gold-400/60">•</span>
-              <span>{firstScreenConfig.branding.locationTextKhmer}</span>
+          {/* Auspicious Solar Date, Venue & Khmer Lunar Date Pills (Matching Home Style) */}
+          <div className="flex flex-col items-center gap-1 mt-1.5 w-full">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/92 backdrop-blur-md border border-pink-200/85 text-primary-900 text-[10px] sm:text-[11px] font-kantumruy font-semibold shadow-sm">
+                <Calendar className="w-3 h-3 text-primary-600 flex-shrink-0" />
+                <span>{firstScreenConfig.branding.dateTextKhmer}</span>
+              </div>
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/92 backdrop-blur-md border border-pink-200/85 text-primary-900 text-[10px] sm:text-[11px] font-kantumruy font-semibold shadow-sm">
+                <MapPin className="w-3 h-3 text-primary-600 flex-shrink-0" />
+                <span>{firstScreenConfig.branding.locationTextKhmer}</span>
+              </div>
             </div>
             {firstScreenConfig.branding.lunarDateTextKhmer && (
-              <span className="text-[10px] sm:text-[11px] text-gold-200/95 font-kantumruy drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
-                {firstScreenConfig.branding.lunarDateTextKhmer}
-              </span>
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/88 backdrop-blur-md border border-pink-200/80 text-primary-800 text-[9.5px] sm:text-[10.5px] font-kantumruy font-medium shadow-sm max-w-[96%]">
+                <Moon className="w-2.5 h-2.5 text-primary-500 flex-shrink-0" />
+                <span className="truncate">{firstScreenConfig.branding.lunarDateTextKhmer}</span>
+              </div>
             )}
           </div>
         </div>
@@ -368,16 +380,16 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         {/* ========================================================= */}
         {guestName && (
           <div 
-            className={`absolute left-1/2 -translate-x-1/2 w-[72%] max-w-[280px] z-30 pointer-events-none flex items-center justify-center transition-all duration-600 ease-out ${
+            className={`absolute left-1/2 -translate-x-1/2 w-[74%] max-w-[280px] z-30 pointer-events-none flex items-center justify-center transition-all duration-600 ease-out ${
               isOpen ? 'scale-90 opacity-0 -translate-y-4' : 'scale-100 opacity-100 translate-y-0'
             }`}
-            style={{ bottom: '22%' }}
+            style={{ bottom: '28%' }}
           >
-            <div className="relative overflow-hidden w-full py-2 px-3 rounded-xl bg-[#FFFDF9]/95 text-stone-900 border border-gold-400/80 shadow-[0_4px_20px_rgba(0,0,0,0.4)] text-center backdrop-blur-sm">
-              <KhmerCardBackground patternOpacity={0.14} watermarkOpacity={0} />
+            <div className="relative overflow-hidden w-full py-2 px-3 rounded-xl glass-crystal-light text-center">
+              <KhmerCardBackground patternOpacity={0.05} watermarkOpacity={0} />
               <div className="relative z-10">
-                <span className="text-[10px] text-stone-500 font-kantumruy block">សូមគោរពអញ្ជើញ</span>
-                <span className="font-moul text-xs sm:text-sm text-burgundy-950 line-clamp-1 drop-shadow-sm font-bold mt-0.5">
+                <span className="text-[10px] text-primary-600 font-kantumruy font-semibold block">សូមគោរពអញ្ជើញ</span>
+                <span className="font-moul text-xs sm:text-sm text-primary-900 line-clamp-1 font-bold mt-0.5">
                   {guestName}
                 </span>
               </div>
@@ -386,10 +398,10 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         )}
 
         {/* ========================================================= */}
-        {/* INTERACTIVE CONTROLS (Floating Action Button & Countdown) */}
+        {/* INTERACTIVE CONTROLS (Elevated above floating MusicPlayer) */}
         {/* ========================================================= */}
         <div 
-          className={`relative inset-x-0 z-30 flex flex-col items-center px-6 pb-7 sm:pb-8 mt-auto transition-all duration-900 ease-out ${
+          className={`relative inset-x-0 z-30 flex flex-col items-center px-5 pb-20 sm:pb-12 mt-auto transition-all duration-900 ease-out ${
             isOpen ? 'translate-y-12 opacity-0 scale-95' : 'translate-y-0 opacity-100 scale-100'
           }`}
         >
@@ -401,30 +413,31 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
             }}
             disabled={!isClosed}
             aria-label="បើកលិខិតអញ្ជើញ"
-            className={`relative w-full max-w-[250px] py-3.5 px-6 rounded-full bg-gradient-to-r from-[#D9427B] via-[#C22563] to-[#9E174E] hover:from-[#E5548B] hover:via-[#D43372] hover:to-[#B01F5A] active:scale-95 text-[#FFFBF5] font-kantumruy font-semibold text-sm sm:text-base border border-pink-200/80 shadow-[0_10px_30px_rgba(194,24,91,0.55),inset_0_1px_1.5px_rgba(255,255,255,0.35)] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group hover:shadow-[0_0_28px_rgba(236,72,153,0.65)] ${
-              isPressed ? 'scale-95 ring-2 ring-pink-300' : 'animate-pulse-glow'
+            className={`relative w-full max-w-[248px] py-3.5 px-6 rounded-full btn-primary-pink active:scale-95 text-white font-kantumruy font-semibold text-sm sm:text-base border border-pink-200/80 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer group hover:scale-[1.02] ${
+              isPressed ? 'scale-95 ring-2 ring-pink-200' : 'animate-pulse-glow'
             } overflow-hidden`}
           >
-            {/* Golden Progress Bar running inside the button */}
+            {/* Clean Soft White-Pink Shimmer Progress Bar */}
             <div 
-              className="absolute left-0 bottom-0 top-0 bg-gold-400/30 transition-all duration-700 ease-linear pointer-events-none"
+              className="absolute left-0 bottom-0 top-0 bg-white/20 transition-all duration-700 ease-linear pointer-events-none"
               style={{ width: isPressed ? '100%' : `${((COUNTDOWN_SECONDS - countdown) / COUNTDOWN_SECONDS) * 100}%` }}
             />
 
-            <span className="relative z-10 tracking-normal drop-shadow font-medium">បើកលិខិតអញ្ជើញ 🎵</span>
+            <Music className="relative z-10 w-4 h-4 text-pink-100 flex-shrink-0" />
+            <span className="relative z-10 tracking-normal font-semibold">បើកលិខិតអញ្ជើញ</span>
             <Heart className="relative z-10 w-4 h-4 fill-white text-white group-hover:scale-125 transition-transform duration-300 flex-shrink-0" />
           </button>
 
-          {/* Gentle Hint */}
-          <span className="text-[10px] sm:text-[11px] text-gold-300/80 font-kantumruy mt-1.5 drop-shadow pointer-events-none">
+          {/* Clean Crisp White Hint */}
+          <span className="text-[10px] sm:text-[11px] text-white/95 font-kantumruy mt-2 drop-shadow-[0_1px_4px_rgba(42,9,23,0.85)] pointer-events-none">
             ប៉ះលើអេក្រង់ដើម្បីស្តាប់ភ្លេង ឬរង់ចាំបើកស្វ័យប្រវត្តិ
           </span>
 
-          {/* 5-Second Automatic Countdown Badge */}
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 border border-gold-400/40 text-gold-200 text-[11px] font-kantumruy mt-1.5 backdrop-blur-sm shadow-md pointer-events-none">
-            <Clock className="w-3 h-3 text-gold-300 animate-pulse flex-shrink-0" />
-            <span>បើកស្វ័យប្រវត្តិក្នុង <strong className="text-gold-300 font-moul text-xs">{toKhmerDigits(countdown)}</strong> វិនាទី</span>
-            <Sparkles className="w-2.5 h-2.5 text-gold-400 ml-0.5" />
+          {/* Pearl-White Countdown Badge (Matching Home Pills) */}
+          <div className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/90 border border-pink-200/85 text-primary-900 text-[11px] font-kantumruy font-medium mt-1.5 backdrop-blur-md shadow-md pointer-events-none">
+            <Clock className="w-3 h-3 text-primary-600 animate-pulse flex-shrink-0" />
+            <span>បើកស្វ័យប្រវត្តិក្នុង <strong className="text-primary-700 font-moul text-xs">{toKhmerDigits(countdown)}</strong> វិនាទី</span>
+            <Sparkles className="w-2.5 h-2.5 text-primary-500 ml-0.5" />
           </div>
         </div>
       </div>
