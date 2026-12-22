@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { weddingData } from '../config/weddingConfig';
 import { KhmerCorner, KhmerDivider, KbachPhkaChan, KhmerCardBackground } from './KhmerMotif';
-import { MapPin, Navigation, Phone, ExternalLink, Copy, Check, Car, ShieldCheck } from 'lucide-react';
+import { MapPin, Navigation, ExternalLink, Copy, Check } from 'lucide-react';
 
 export const VenueMap: React.FC = () => {
-  const { event, couple } = weddingData;
+  const { event } = weddingData;
   const [copiedAddress, setCopiedAddress] = useState(false);
   const [isMapActive, setIsMapActive] = useState(false);
 
@@ -56,13 +56,13 @@ export const VenueMap: React.FC = () => {
           </p>
         </div>
 
-        {/* Action Buttons: Google Maps, Copy Address, & Phone */}
-        <div className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-6">
+        {/* Action Buttons: Google Maps & Copy Address */}
+        <div className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-7">
           <a
             href={event.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl btn-primary-pink font-bold font-kantumruy text-xs sm:text-sm hover:scale-105 active:scale-95 transition-all"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl btn-primary-pink font-medium font-kantumruy text-xs sm:text-sm hover:scale-105 active:scale-95 transition-all"
           >
             <Navigation className="w-4 h-4" />
             <span>បើក Google Maps</span>
@@ -76,26 +76,6 @@ export const VenueMap: React.FC = () => {
             {copiedAddress ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-primary-600" />}
             <span>{copiedAddress ? 'បានចម្លងអាសយដ្ឋាន!' : 'ចម្លងអាសយដ្ឋាន'}</span>
           </button>
-
-          <a
-            href={`tel:${couple.groom.phone}`}
-            className="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white border border-primary-200 text-primary-900 font-medium font-kantumruy text-xs sm:text-sm hover:bg-primary-50 transition-all shadow-sm"
-          >
-            <Phone className="w-4 h-4 text-primary-600" />
-            <span>{couple.groom.phone}</span>
-          </a>
-        </div>
-
-        {/* Helpful Guest Transportation Badge */}
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-7 text-xs font-kantumruy text-stone-700">
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/95 border border-primary-100/90 shadow-sm">
-            <Car className="w-4 h-4 text-primary-600 flex-shrink-0" />
-            <span>មានចំណតរថយន្ត និងម៉ូតូធំទូលាយ</span>
-          </div>
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/95 border border-primary-100/90 shadow-sm">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-            <span>សន្តិសុខយាមកាមសុវត្ថិភាព ២៤ ម៉ោង</span>
-          </div>
         </div>
 
         {/* Embedded Interactive Map with Mobile Tap-to-Interact Protection */}
