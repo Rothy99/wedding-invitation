@@ -96,7 +96,7 @@ export const weddingData: WeddingConfig = {
       motherKhmer: "អ្នកស្រី កុយ សុធានី",
       phone: "012 888 999",
       telegram: "phoem_chomrern",
-      avatar: "/couple_angkor.jpg?v=2",
+      avatar: "/full_image/IMG_4863.JPG",
     },
     bride: {
       nameKhmer: "សុខ ពេជ្រសុម៉ាលី",
@@ -106,7 +106,7 @@ export const weddingData: WeddingConfig = {
       motherKhmer: "អ្នកស្រី មិន មុំ",
       phone: "098 777 666",
       telegram: "sok_pichsomaly",
-      avatar: "/couple_angkor.jpg?v=2",
+      avatar: "/full_image/IMG_4863.JPG",
     },
   },
   event: {
@@ -195,7 +195,7 @@ export const weddingData: WeddingConfig = {
   },
   gallery: [
     {
-      url: "/couple_angkor.jpg?v=2",
+      url: "/full_image/IMG_4863.JPG",
       captionKhmer: "ស្នេហានិរន្តរ៍ ចំណងនិស្ស័យ",
       captionEn: "Eternal Love & Destined Bond",
     },

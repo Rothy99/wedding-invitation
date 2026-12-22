@@ -7,15 +7,15 @@ export const CoupleSection: React.FC = () => {
 
   return (
     <section id="couple-section" className="relative my-6 sm:my-8 w-full max-w-3xl mx-auto scroll-mt-6">
-      {/* Grand Card Container with Authentic Pre-Wedding Portrait at Angkor Wat as Background */}
+      {/* Grand Card Container with Authentic Pre-Wedding Couple Portrait as Background */}
       <div 
-        className="relative min-h-[580px] sm:min-h-[640px] md:min-h-[700px] rounded-3xl overflow-hidden border border-pink-200/80 shadow-[0_22px_50px_-12px_rgba(131,24,67,0.35),0_0_25px_rgba(244,114,182,0.18)] bg-[#2A0E1B] select-none flex flex-col justify-between"
+        className="relative min-h-[600px] sm:min-h-[680px] md:min-h-[740px] rounded-3xl overflow-hidden border border-pink-200/80 shadow-[0_22px_50px_-12px_rgba(131,24,67,0.35),0_0_25px_rgba(244,114,182,0.18)] bg-[#2A0E1B] select-none flex flex-col justify-between"
       >
-        {/* Background Image: Authentic Pre-Wedding Portrait at Angkor Wat */}
+        {/* Background Image: Couple Pre-Wedding Portrait */}
         <img
-          src="/couple_angkor.jpg?v=2"
+          src="/full_image/IMG_4863.JPG"
           alt={`${groom.nameKhmer} និង ${bride.nameKhmer}`}
-          className="absolute inset-0 w-full h-full object-cover object-[center_20%] pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-[center_18%] pointer-events-none"
         />
 
         {/* Ambient Top Vignette for Title Legibility in Warm Rose-Plum */}
@@ -51,8 +51,8 @@ export const CoupleSection: React.FC = () => {
           </div>
         </div>
 
-        {/* HERO WINDOW: Clear, unobstructed view of the couple smiling under the golden umbrella at Angkor Wat */}
-        <div className="relative z-10 flex-1 min-h-[140px] sm:min-h-[180px] md:min-h-[220px] pointer-events-none" />
+        {/* HERO WINDOW: Clear, unobstructed view of the couple */}
+        <div className="relative z-10 flex-1 min-h-[180px] sm:min-h-[220px] md:min-h-[260px] pointer-events-none" />
 
         {/* PARENTS & COUPLE ZONE: Side-by-Side 2-Column Clean Frosted Cards */}
         <div className="relative z-20 px-2.5 sm:px-5 pb-3 sm:pb-5 flex flex-col gap-2 sm:gap-3">
@@ -123,7 +123,7 @@ export const CoupleSection: React.FC = () => {
           {/* Heartfelt Khmer Couple Love Vow */}
           <div className="relative overflow-hidden px-3 py-1.5 sm:py-2.5 rounded-xl bg-[#340E20]/55 backdrop-blur-md border border-pink-200/30 text-center shadow-md">
             <p className="font-regular text-[10px] sm:text-xs md:text-sm italic leading-relaxed text-pink-50">
-              « ពីថ្ងៃដែលបានជួបគ្នា ដឹងច្បាស់ថាជាគូព្រេង ឆ្លងកាត់រាល់ឧបសគ្គ កាន់ដៃគ្នារហូតដល់ថ្ងៃមង្គល »
+              «ពីថ្ងៃដែលបានជួបគ្នា ដឹងច្បាស់ថាជាគូព្រេង ឆ្លងកាត់រាល់ឧបសគ្គ កាន់ដៃគ្នារហូតដល់ថ្ងៃមង្គល»
             </p>
           </div>
         </div>
