@@ -63,10 +63,12 @@ export interface BackgroundConfig {
    * Ambient Overlays & Silk Styling (ការកំណត់ស្រទាប់ពណ៌ពីលើដើម្បីឱ្យអក្សរច្បាស់)
    */
   overlay: {
-    /** Tint opacity (0.0 to 1.0) - default 0.72 */
+    /** Pink blush tint opacity (0.0 to 1.0) - default 0.68 */
     tintOpacity: number;
-    /** Backdrop blur in pixels (0 for sharp, 1-2 for soft depth) */
+    /** Soft cinematic backdrop blur in pixels (0 for sharp, 4-10 for dreamy pink glass) */
     blurPx: number;
+    /** Subtle pink glow intensity (0.0 to 1.0) */
+    pinkGlowOpacity?: number;
     /** Show traditional Khmer silk brocade texture (បង្ហាញក្បាច់សូត្រខ្មែរ) */
     showSilkPattern: boolean;
     /** Show ambient top & bottom depth vignette */
@@ -104,13 +106,14 @@ export const backgroundConfig: BackgroundConfig = {
   },
 
   // ===================================================================
-  // 4. OVERLAY STYLING (កម្រិតពន្លឺ និងក្បាច់)
+  // 4. OVERLAY STYLING (កម្រិតពន្លឺ ព្រាល និងពណ៌ផ្កាឈូកស្រទន់)
   // ===================================================================
   overlay: {
-    tintOpacity: 0.60, // Elegant translucent tint allowing video to play gorgeously
-    blurPx: 0, // Crisp cinematic video view
+    tintOpacity: 0.68, // Dreamy soft blush-pink frosted veil
+    blurPx: 8, // Smooth cinematic soft-focus blur on background video
+    pinkGlowOpacity: 0.28, // Gentle romantic rose-pink ambient glow
     showSilkPattern: true, // Authentic Khmer silk watermark
-    showVignette: true, // Smooth top & bottom vignette
+    showVignette: true, // Smooth blush-pink top & bottom vignette
   },
 };
 

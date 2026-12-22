@@ -28,14 +28,19 @@ export const HomeScreenBackground: React.FC<HomeScreenBackgroundProps> = ({ isEn
   }, [isEnvelopeOpen]);
 
   const { overlay } = backgroundConfig;
+  const blurFilter = overlay.blurPx > 0 ? `blur(${overlay.blurPx}px) brightness(1.06) saturate(112%)` : undefined;
+  const tintTopAlpha = Math.min(0.95, overlay.tintOpacity + 0.06);
+  const tintMidAlpha = Math.max(0.2, overlay.tintOpacity - 0.05);
+  const tintBottomAlpha = Math.min(0.95, overlay.tintOpacity + 0.08);
+  const pinkGlow = overlay.pinkGlowOpacity ?? 0.28;
 
   return (
     <div 
-      className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
+      className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none bg-[#FCE4EE]"
       style={{ contain: 'strict' }}
       aria-hidden="true"
     >
-      {/* 1. MEDIA LAYER (Image or Video) */}
+      {/* 1. MEDIA LAYER (Image or Video — softly scaled when blurred to avoid edge fringes) */}
       {backgroundConfig.type === 'video' ? (
         <video
           ref={(el) => {
@@ -51,35 +56,49 @@ export const HomeScreenBackground: React.FC<HomeScreenBackgroundProps> = ({ isEn
           loop={backgroundConfig.video.loop}
           muted={true} // Starts muted for reliable browser autoplay before user interaction
           preload="auto"
-          className="w-full h-full object-cover object-center"
+          className={`w-full h-full object-cover object-center ${overlay.blurPx > 0 ? 'scale-[1.06]' : ''}`}
+          style={{
+            filter: blurFilter,
+            WebkitFilter: blurFilter,
+          }}
         />
       ) : (
         <img
           src={backgroundConfig.image.url}
           alt={backgroundConfig.image.alt}
-          className="w-full h-full object-cover object-[center_top]"
+          className={`w-full h-full object-cover object-[center_top] ${overlay.blurPx > 0 ? 'scale-[1.06]' : ''}`}
+          style={{
+            filter: blurFilter,
+            WebkitFilter: blurFilter,
+          }}
           loading="eager"
         />
       )}
 
-      {/* 2. SOFT AMBIENT BLUSH PINK SILK TINT OVERLAY */}
-      <div 
-        className="absolute inset-0 bg-[#FFF5F8]"
+      {/* 2. DREAMY BLUSH-PINK FROSTED TINT OVERLAY */}
+      <div
+        className="absolute inset-0"
         style={{
-          opacity: overlay.tintOpacity,
-          backdropFilter: overlay.blurPx > 0 ? `blur(${overlay.blurPx}px)` : undefined,
-          WebkitBackdropFilter: overlay.blurPx > 0 ? `blur(${overlay.blurPx}px)` : undefined,
+          background: `linear-gradient(180deg, rgba(255, 224, 238, ${tintTopAlpha}) 0%, rgba(253, 212, 231, ${tintMidAlpha}) 50%, rgba(255, 222, 237, ${tintBottomAlpha}) 100%)`,
+        }}
+      />
+
+      {/* 2B. SOFT ROMANTIC ROSE-PINK AMBIENT RADIAL GLOW */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `radial-gradient(circle at 50% 18%, rgba(244, 114, 182, ${pinkGlow}) 0%, rgba(251, 207, 232, ${pinkGlow * 0.65}) 48%, rgba(236, 72, 153, ${pinkGlow * 0.35}) 100%)`,
         }}
       />
 
       {/* 3. AUTHENTIC KHMER SILK BROCADE PATTERN */}
       {overlay.showSilkPattern && (
-        <div className="absolute inset-0 bg-khmer-silk-pattern opacity-30" />
+        <div className="absolute inset-0 bg-khmer-silk-pattern opacity-25 mix-blend-soft-light" />
       )}
 
-      {/* 4. SUBTLE DEPTH VIGNETTE */}
+      {/* 4. SUBTLE BLUSH-PINK DEPTH VIGNETTE */}
       {overlay.showVignette && (
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF5F8]/35 via-transparent to-[#FFF5F8]/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FBCFE8]/45 via-transparent to-[#F9A8D4]/40" />
       )}
     </div>
   );
