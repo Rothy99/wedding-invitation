@@ -1,11 +1,39 @@
-import React, { useState } from 'react';
-import { weddingData } from '../config/weddingConfig';
+import React, { useState, useEffect, useMemo } from 'react';
+import { weddingData, type GalleryPhoto } from '../config/weddingConfig';
+import { fullImageAlbum } from 'virtual:full-image-album';
 import { KhmerCorner, KhmerDivider, KbachPhkaChan, KhmerCardBackground } from './KhmerMotif';
-import { Image as ImageIcon, X, ChevronLeft, ChevronRight, ZoomIn, Sparkles } from 'lucide-react';
+import { Image as ImageIcon, X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+
+const ALBUM_CAPTIONS: Array<{ captionKhmer: string; captionEn: string }> = [
+  { captionKhmer: 'ស្នេហានិរន្តរ៍ ចំណងនិស្ស័យ', captionEn: 'Eternal Love & Destined Bond' },
+  { captionKhmer: 'ពេលវេលាដ៏មានតម្លៃបំផុត', captionEn: 'The Most Precious Moments' },
+  { captionKhmer: 'ក្ដីសុខ និងស្នាមញញឹមនៃគ្រួសារថ្មី', captionEn: 'Happiness & Bright Beginnings' },
+  { captionKhmer: 'ដំណើរជីវិតរួមគ្នាដោយក្តីស្រឡាញ់', captionEn: 'Walking Together Forever' },
+  { captionKhmer: 'សច្ចាប្រណិធាននៃក្តីស្រឡាញ់', captionEn: 'Vows of Lifelong Devotion' },
+  { captionKhmer: 'ពរជ័យ និងសិរីមង្គលអាពាហ៍ពិពាហ៍', captionEn: 'Blessings and Joy' },
+  { captionKhmer: 'ចិញ្ចៀនភ្ជាប់និស្ស័យគូជីវិត', captionEn: 'Rings of Eternal Promise' },
+  { captionKhmer: 'សម្រស់ប្រពៃណីខ្មែរដ៏ឧត្តុង្គឧត្តម', captionEn: 'Timeless Khmer Heritage' },
+  { captionKhmer: 'អនុស្សាវរីយ៍ផ្អែមល្ហែមជារៀងរហូត', captionEn: 'Sweetest Memories Forever' },
+  { captionKhmer: 'កាន់ដៃគ្នាឆ្ពោះទៅអនាគតដ៏ភ្លឺស្វាង', captionEn: 'Hand in Hand Into Forever' },
+];
 
 export const GallerySection: React.FC = () => {
-  const { gallery } = weddingData;
+  const photos: GalleryPhoto[] = useMemo(() => {
+    if (fullImageAlbum.length > 0) {
+      return fullImageAlbum.map((item, idx) => {
+        const caption = ALBUM_CAPTIONS[idx % ALBUM_CAPTIONS.length];
+        return {
+          url: item.url,
+          captionKhmer: caption.captionKhmer,
+          captionEn: caption.captionEn,
+        };
+      });
+    }
+    return weddingData.gallery;
+  }, []);
+
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
 
   const openLightbox = (index: number) => {
     setSelectedPhotoIndex(index);
@@ -15,21 +43,31 @@ export const GallerySection: React.FC = () => {
     setSelectedPhotoIndex(null);
   };
 
-  const nextPhoto = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const nextPhoto = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     if (selectedPhotoIndex !== null) {
-      setSelectedPhotoIndex((selectedPhotoIndex + 1) % gallery.length);
+      setSelectedPhotoIndex((selectedPhotoIndex + 1) % photos.length);
     }
   };
 
-  const prevPhoto = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const prevPhoto = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     if (selectedPhotoIndex !== null) {
-      setSelectedPhotoIndex((selectedPhotoIndex - 1 + gallery.length) % gallery.length);
+      setSelectedPhotoIndex((selectedPhotoIndex - 1 + photos.length) % photos.length);
     }
   };
 
-  const [touchStart, setTouchStart] = useState<number | null>(null);
+  // Keyboard navigation in lightbox
+  useEffect(() => {
+    if (selectedPhotoIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') setSelectedPhotoIndex((prev) => (prev !== null ? (prev + 1) % photos.length : null));
+      else if (e.key === 'ArrowLeft') setSelectedPhotoIndex((prev) => (prev !== null ? (prev - 1 + photos.length) % photos.length : null));
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPhotoIndex, photos.length]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStart(e.targetTouches[0].clientX);
@@ -40,11 +78,9 @@ export const GallerySection: React.FC = () => {
     const touchEnd = e.changedTouches[0].clientX;
     const diff = touchStart - touchEnd;
     if (diff > 45) {
-      // Swiped left -> Next photo
-      setSelectedPhotoIndex((selectedPhotoIndex + 1) % gallery.length);
+      setSelectedPhotoIndex((selectedPhotoIndex + 1) % photos.length);
     } else if (diff < -45) {
-      // Swiped right -> Prev photo
-      setSelectedPhotoIndex((selectedPhotoIndex - 1 + gallery.length) % gallery.length);
+      setSelectedPhotoIndex((selectedPhotoIndex - 1 + photos.length) % photos.length);
     }
     setTouchStart(null);
   };
@@ -75,47 +111,38 @@ export const GallerySection: React.FC = () => {
           <KhmerDivider className="my-3.5" />
         </div>
 
-        {/* Photos Grid */}
-        <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {gallery.map((photo, index) => {
-            return (
-              <div
-                key={index}
-                onClick={() => openLightbox(index)}
-                className="group relative aspect-[3/4] rounded-2xl overflow-hidden border border-primary-200/80 shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-primary-950"
-              >
-                <img
-                  src={photo.url}
-                  alt={photo.captionKhmer}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
-                  loading="lazy"
-                />
+        {/* Clean Uncropped Masonry Album Grid (Auto-loaded from public/full_image) */}
+        <div className="relative z-10 columns-2 sm:columns-3 gap-3 sm:gap-4">
+          {photos.map((photo, index) => (
+            <div
+              key={photo.url}
+              onClick={() => openLightbox(index)}
+              className="group relative mb-3 sm:mb-4 break-inside-avoid rounded-2xl overflow-hidden border border-primary-200/80 shadow-md cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 bg-primary-50"
+            >
+              <img
+                src={photo.url}
+                alt={photo.captionKhmer}
+                className="w-full h-auto block object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+              />
 
-                {/* Subtle Angkor Wat Badge on 1st Photo */}
-                {index === 0 && (
-                  <div className="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full bg-primary-900/90 border border-pink-200/60 text-white text-[10px] font-kantumruy flex items-center gap-1 shadow-md backdrop-blur-sm">
-                    <Sparkles className="w-2.5 h-2.5 text-gold-300" />
-                    <span>Angkor Wat</span>
-                  </div>
-                )}
-
-                {/* Hover overlay with zoom icon & Khmer caption */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-950/85 via-primary-950/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-center">
-                  <div className="w-8 h-8 rounded-full bg-white/95 text-primary-800 flex items-center justify-center mx-auto mb-2 shadow-sm">
-                    <ZoomIn className="w-4 h-4" />
-                  </div>
-                  <p className="text-white text-xs font-kantumruy font-medium line-clamp-1">
-                    {photo.captionKhmer}
-                  </p>
+              {/* Hover overlay with zoom icon & Khmer caption */}
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-950/80 via-primary-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 text-center">
+                <div className="w-8 h-8 rounded-full bg-white/95 text-primary-800 flex items-center justify-center mx-auto mb-1.5 shadow-sm">
+                  <ZoomIn className="w-4 h-4" />
                 </div>
+                <p className="text-white text-xs font-kantumruy font-medium line-clamp-1">
+                  {photo.captionKhmer}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
 
       </div>
 
-      {/* Lightbox Modal with Mobile Touch Swipe Navigation */}
+      {/* Lightbox Modal with Mobile Touch Swipe & Keyboard Navigation */}
       {selectedPhotoIndex !== null && (
         <div
           onClick={closeLightbox}
@@ -153,26 +180,26 @@ export const GallerySection: React.FC = () => {
           {/* Photo Frame Container */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-xl w-full max-h-[85vh] flex flex-col items-center"
+            className="relative max-w-2xl w-full max-h-[88vh] flex flex-col items-center"
           >
-            <div className="relative rounded-2xl overflow-hidden border-2 border-gold-400 shadow-2xl bg-stone-900">
+            <div className="relative rounded-2xl overflow-hidden border-2 border-pink-200/70 shadow-2xl bg-stone-900">
               <img
-                src={gallery[selectedPhotoIndex].url}
-                alt={gallery[selectedPhotoIndex].captionKhmer}
-                className="w-full max-h-[68vh] object-contain rounded-2xl"
+                src={photos[selectedPhotoIndex].url}
+                alt={photos[selectedPhotoIndex].captionKhmer}
+                className="w-full max-h-[72vh] object-contain rounded-2xl"
               />
             </div>
 
             {/* Caption */}
             <div className="mt-4 text-center px-4">
               <p className="font-moul text-gold-300 text-base sm:text-lg">
-                {gallery[selectedPhotoIndex].captionKhmer}
+                {photos[selectedPhotoIndex].captionKhmer}
               </p>
-              <p className="text-xs text-white/70 font-light italic mt-0.5">
-                {gallery[selectedPhotoIndex].captionEn}
+              <p className="text-xs text-white/75 font-light italic mt-0.5">
+                {photos[selectedPhotoIndex].captionEn}
               </p>
-              <span className="text-[11px] text-gold-400/90 font-mono mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-gold-400/30">
-                {selectedPhotoIndex + 1} / {gallery.length}
+              <span className="text-[11px] text-pink-100 font-mono mt-1.5 inline-block px-3 py-0.5 rounded-full bg-white/15 border border-pink-200/40">
+                {selectedPhotoIndex + 1} / {photos.length}
               </span>
             </div>
           </div>
