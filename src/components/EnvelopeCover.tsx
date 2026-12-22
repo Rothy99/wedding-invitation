@@ -238,7 +238,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
             )}
             {/* Ambient Top & Bottom Vignettes */}
             <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2A0917]/65 via-[#2A0917]/25 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#2A0917]/72 via-[#2A0917]/30 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#2A0917]/75 via-[#2A0917]/30 to-transparent pointer-events-none" />
           </div>
 
           {/* Right edge of left door: soft rose-pearl rim light */}
@@ -284,7 +284,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
             )}
             {/* Ambient Top & Bottom Vignettes */}
             <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#2A0917]/65 via-[#2A0917]/25 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#2A0917]/72 via-[#2A0917]/30 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-[#2A0917]/75 via-[#2A0917]/30 to-transparent pointer-events-none" />
           </div>
 
           {/* Left edge of right door: soft rose-pearl rim light */}
@@ -357,18 +357,18 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
           {/* Auspicious Solar Date, Venue & Khmer Lunar Date Pills (Matching Home Style) */}
           <div className="flex flex-col items-center gap-1 mt-1.5 w-full">
             <div className="flex flex-wrap items-center justify-center gap-1.5">
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/92 backdrop-blur-md border border-pink-200/85 text-primary-900 text-[10px] sm:text-[11px] font-kantumruy font-semibold shadow-sm">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-pink-200 text-primary-900 text-[10px] sm:text-[11px] font-kantumruy font-semibold shadow-md">
                 <Calendar className="w-3 h-3 text-primary-600 flex-shrink-0" />
                 <span>{firstScreenConfig.branding.dateTextKhmer}</span>
               </div>
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/92 backdrop-blur-md border border-pink-200/85 text-primary-900 text-[10px] sm:text-[11px] font-kantumruy font-semibold shadow-sm">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-pink-200 text-primary-900 text-[10px] sm:text-[11px] font-kantumruy font-semibold shadow-md">
                 <MapPin className="w-3 h-3 text-primary-600 flex-shrink-0" />
                 <span>{firstScreenConfig.branding.locationTextKhmer}</span>
               </div>
             </div>
             {firstScreenConfig.branding.lunarDateTextKhmer && (
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/88 backdrop-blur-md border border-pink-200/80 text-primary-800 text-[9.5px] sm:text-[10.5px] font-kantumruy font-medium shadow-sm max-w-[96%]">
-                <Moon className="w-2.5 h-2.5 text-primary-500 flex-shrink-0" />
+              <div className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-pink-200 text-primary-900 text-[9.5px] sm:text-[10.5px] font-kantumruy font-medium shadow-md max-w-[96%]">
+                <Moon className="w-2.5 h-2.5 text-primary-600 flex-shrink-0" />
                 <span className="truncate">{firstScreenConfig.branding.lunarDateTextKhmer}</span>
               </div>
             )}

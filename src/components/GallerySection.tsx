@@ -148,7 +148,7 @@ export const GallerySection: React.FC = () => {
           onClick={closeLightbox}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300 animate-fadeIn select-none"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300 animate-fadeIn select-none"
         >
           {/* Close button */}
           <button
