@@ -120,8 +120,8 @@ export const weddingData: WeddingConfig = {
     venueNameEn: "Doun Kaev City, Takeo Province",
     venueAddressKhmer: "ភូមិប្រហ៊ូត សង្កាត់រកាក្រៅ ក្រុងដូនកែវ ខេត្តតាកែវ",
     venueAddressEn: "Prahut Village, Roka Krau Sangkat, Doun Kaev City, Takeo Province",
-    googleMapsUrl: "https://maps.google.com/?q=10.9677,104.7770",
-    googleMapsEmbedUrl: "https://maps.google.com/maps?q=10.9677,104.7770&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    googleMapsUrl: "https://maps.app.goo.gl/NqE8794FN12SvyjF9",
+    googleMapsEmbedUrl: "https://maps.google.com/maps?q=10.984869,104.762964&t=&z=16&ie=UTF8&iwloc=&output=embed",
   },
   schedules: {
     morning: [
