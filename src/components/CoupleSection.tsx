@@ -57,66 +57,60 @@ export const CoupleSection: React.FC = () => {
           <div className="grid grid-cols-2 gap-2 sm:gap-3.5 text-center">
             
             {/* Groom's Side (ខាងកូនប្រុស - Left) */}
-            <div className="relative overflow-hidden flex flex-col items-center justify-between p-3 sm:p-4 md:p-5 rounded-2xl glass-crystal-light transition-all duration-300">
-              {/* Subtle top-left glass reflection sheen */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/45 via-transparent to-transparent pointer-events-none rounded-2xl" />
-
+            <div className="relative overflow-hidden flex flex-col items-center justify-between p-3 sm:p-4 md:p-5 rounded-2xl glass-crystal-light">
               <div className="relative z-10 flex flex-col items-center w-full">
                 {/* Rose Pink Pill Badge */}
-                <span className="inline-block px-2.5 sm:px-4 py-1 rounded-full btn-primary-pink border border-pink-200/70 text-[10px] sm:text-xs md:text-sm font-bold mb-2">
+                <span className="inline-block px-3 sm:px-4 py-1 rounded-full btn-primary-pink border border-pink-200/70 text-[11px] sm:text-xs md:text-sm font-normal mb-2.5 leading-snug">
                   មាតាបិតាខាងកូនប្រុស
                 </span>
 
                 {/* Parents' Names */}
-                <div className="space-y-0.5 sm:space-y-1 font-regular font-bold text-stone-800">
-                  <p className="text-[11px] sm:text-sm md:text-base leading-snug">{groom.fatherKhmer}</p>
-                  <p className="text-[11px] sm:text-sm md:text-base leading-snug">{groom.motherKhmer}</p>
+                <div className="space-y-1 font-regular font-normal text-stone-900">
+                  <p className="text-xs sm:text-sm md:text-base leading-snug">{groom.fatherKhmer}</p>
+                  <p className="text-xs sm:text-sm md:text-base leading-snug">{groom.motherKhmer}</p>
                 </div>
                 
                 {/* Delicate Rose-Gold Hairline Divider */}
-                <div className="w-10 sm:w-16 h-[1px] bg-gradient-to-r from-transparent via-primary-300 to-transparent my-1.5 sm:my-2.5" />
+                <div className="w-12 sm:w-16 h-[1px] bg-gradient-to-r from-transparent via-primary-300 to-transparent my-2 sm:my-2.5" />
                 
                 {/* Title */}
-                <span className="text-[10px] sm:text-xs text-primary-600 font-bold">{groom.titleKhmer}</span>
+                <span className="text-[11px] sm:text-xs text-primary-600 font-normal">{groom.titleKhmer}</span>
 
                 {/* Groom Name */}
-                <h3 className="font-moul text-[13px] sm:text-lg md:text-xl text-primary-900 mt-0.5 leading-relaxed font-bold">
+                <h3 className="font-moul text-[15px] sm:text-lg md:text-xl text-primary-900 mt-0.5 leading-relaxed">
                   {groom.nameKhmer}
                 </h3>
-                <p className="text-[8px] sm:text-[10px] md:text-xs text-primary-700/80 tracking-wider font-semibold uppercase mt-0.5">
+                <p className="text-[9px] sm:text-[10px] md:text-xs text-primary-700 tracking-wider font-semibold uppercase mt-0.5">
                   {groom.nameEn}
                 </p>
               </div>
             </div>
 
             {/* Bride's Side (ខាងកូនស្រី - Right) */}
-            <div className="relative overflow-hidden flex flex-col items-center justify-between p-3 sm:p-4 md:p-5 rounded-2xl glass-crystal-light transition-all duration-300">
-              {/* Subtle top-left glass reflection sheen */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/45 via-transparent to-transparent pointer-events-none rounded-2xl" />
-
+            <div className="relative overflow-hidden flex flex-col items-center justify-between p-3 sm:p-4 md:p-5 rounded-2xl glass-crystal-light">
               <div className="relative z-10 flex flex-col items-center w-full">
                 {/* Rose Pink Pill Badge */}
-                <span className="inline-block px-2.5 sm:px-4 py-1 rounded-full btn-primary-pink border border-pink-200/70 text-[10px] sm:text-xs md:text-sm font-bold mb-2">
+                <span className="inline-block px-3 sm:px-4 py-1 rounded-full btn-primary-pink border border-pink-200/70 text-[11px] sm:text-xs md:text-sm font-normal mb-2.5 leading-snug">
                   មាតាបិតាខាងកូនស្រី
                 </span>
 
                 {/* Parents' Names */}
-                <div className="space-y-0.5 sm:space-y-1 font-regular font-bold text-stone-800">
-                  <p className="text-[11px] sm:text-sm md:text-base leading-snug">{bride.fatherKhmer}</p>
-                  <p className="text-[11px] sm:text-sm md:text-base leading-snug">{bride.motherKhmer}</p>
+                <div className="space-y-1 font-regular font-normal text-stone-900">
+                  <p className="text-xs sm:text-sm md:text-base leading-snug">{bride.fatherKhmer}</p>
+                  <p className="text-xs sm:text-sm md:text-base leading-snug">{bride.motherKhmer}</p>
                 </div>
                 
                 {/* Delicate Rose-Gold Hairline Divider */}
-                <div className="w-10 sm:w-16 h-[1px] bg-gradient-to-r from-transparent via-primary-300 to-transparent my-1.5 sm:my-2.5" />
+                <div className="w-12 sm:w-16 h-[1px] bg-gradient-to-r from-transparent via-primary-300 to-transparent my-2 sm:my-2.5" />
                 
                 {/* Title */}
-                <span className="text-[10px] sm:text-xs text-primary-600 font-bold">{bride.titleKhmer}</span>
+                <span className="text-[11px] sm:text-xs text-primary-600 font-normal">{bride.titleKhmer}</span>
 
                 {/* Bride Name */}
-                <h3 className="font-moul text-[13px] sm:text-lg md:text-xl text-primary-900 mt-0.5 leading-relaxed font-bold">
+                <h3 className="font-moul text-[15px] sm:text-lg md:text-xl text-primary-900 mt-0.5 leading-relaxed">
                   {bride.nameKhmer}
                 </h3>
-                <p className="text-[8px] sm:text-[10px] md:text-xs text-primary-700/80 tracking-wider font-semibold uppercase mt-0.5">
+                <p className="text-[9px] sm:text-[10px] md:text-xs text-primary-700 tracking-wider font-semibold uppercase mt-0.5">
                   {bride.nameEn}
                 </p>
               </div>
@@ -126,7 +120,7 @@ export const CoupleSection: React.FC = () => {
 
           {/* Heartfelt Khmer Couple Love Vow */}
           <div className="relative overflow-hidden px-3.5 py-2 sm:py-2.5 rounded-xl glass-crystal-light text-center">
-            <p className="font-regular text-[10px] sm:text-xs md:text-sm italic leading-relaxed text-primary-900 font-medium">
+            <p className="font-regular text-[11px] sm:text-xs md:text-sm leading-relaxed text-primary-900 font-normal">
               «ពីថ្ងៃដែលបានជួបគ្នា ដឹងច្បាស់ថាជាគូព្រេង ឆ្លងកាត់រាល់ឧបសគ្គ កាន់ដៃគ្នារហូតដល់ថ្ងៃមង្គល»
             </p>
           </div>

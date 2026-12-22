@@ -108,14 +108,16 @@ export const App: React.FC = () => {
         <ChevronUp className="w-5 h-5 text-primary-700" />
       </button>
 
-      {/* Main Wedding Invitation Ceremony View - Cinematic Entrance with GPU Release */}
+      {/* Main Wedding Invitation Ceremony View - Cinematic Entrance with Complete GPU/Filter Release */}
       <main 
         className={`relative z-10 max-w-3xl mx-auto min-h-screen pb-12 px-3 sm:px-5 ${
-          !isOpeningDone ? 'transition-all duration-[3400ms]' : ''
-        } ${
-          isEnvelopeOpen 
-            ? 'opacity-100 scale-100 translate-y-0 blur-0 pointer-events-auto' 
-            : 'opacity-0 scale-[0.93] translate-y-8 blur-[4px] pointer-events-none'
+          isOpeningDone && isEnvelopeOpen
+            ? 'opacity-100 pointer-events-auto'
+            : `${!isOpeningDone ? 'transition-all duration-[3400ms]' : ''} ${
+                isEnvelopeOpen 
+                  ? 'opacity-100 scale-100 translate-y-0 blur-0 pointer-events-auto' 
+                  : 'opacity-0 scale-[0.93] translate-y-8 blur-[4px] pointer-events-none'
+              }`
         }`}
         style={!isOpeningDone ? {
           transitionTimingFunction: 'cubic-bezier(0.25, 1, 0.35, 1)',

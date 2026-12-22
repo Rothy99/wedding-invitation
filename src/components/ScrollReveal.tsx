@@ -47,6 +47,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   }, []);
 
   const getTransform = () => {
+    if (isDone) return '';
     if (isVisible) return 'opacity-100 translate-x-0 translate-y-0';
 
     switch (direction) {
