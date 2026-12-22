@@ -312,7 +312,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
             <RoyalMonogramSeal
               monogram="ភឹម ចំរើន & សុខ ពេជ្រសុម៉ាលី"
               size="md"
-              variant="light"
+              variant="pink"
               isOpen={isOpen}
             />
           </div>
