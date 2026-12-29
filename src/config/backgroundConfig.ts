@@ -81,24 +81,22 @@ export const backgroundConfig: BackgroundConfig = {
   // 1. CHOOSE BACKGROUND TYPE (ជ្រើសរើសប្រភេទ Background)
   // Options: 'image' | 'video'
   // ===================================================================
-  type: 'video',
+  type: 'image',
 
   // ===================================================================
   // 2. IMAGE CONFIGURATION (បើជ្រើសរើស Image)
   // ===================================================================
   image: {
     url: '/full_image/IMG_4863.JPG',
-    alt: 'Angkor Wat Pre-Wedding Background',
+    alt: 'Soft Blush Pink Wedding Background',
   },
 
   // ===================================================================
-  // 3. VIDEO CONFIGURATION (បើជ្រើសរើស Video)
+  // 3. VIDEO CONFIGURATION (Disabled — video background removed for clean 60fps performance)
   // ===================================================================
   video: {
-    // Web-optimized MP4 wedding video (muted so custom wedding_music.mp3 plays cleanly)
-    url: '/wedding_video.mp4',
-    poster: '/wedding_video_poster.jpg',
-    // Set false so the custom wedding song (wedding_music.mp3) plays as the soundtrack!
+    url: '',
+    poster: '/full_image/IMG_4863.JPG',
     hasAudio: false,
     loop: true,
     volume: 0.9,
@@ -109,8 +107,8 @@ export const backgroundConfig: BackgroundConfig = {
   // 4. OVERLAY STYLING (កម្រិតពន្លឺ ព្រាល និងពណ៌ផ្កាឈូកស្រទន់)
   // ===================================================================
   overlay: {
-    tintOpacity: 0.68, // Dreamy soft blush-pink frosted veil
-    blurPx: 6, // Lightweight smooth 60fps soft-focus blur on background video
+    tintOpacity: 0.78, // Clean dreamy blush-pink frosted silk veil
+    blurPx: 14, // Smooth soft-focus watercolor pink backdrop
     pinkGlowOpacity: 0.28, // Gentle romantic rose-pink ambient glow
     showSilkPattern: true, // Authentic Khmer silk watermark
     showVignette: true, // Smooth blush-pink top & bottom vignette
