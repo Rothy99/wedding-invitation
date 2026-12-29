@@ -233,9 +233,9 @@ export const weddingData: WeddingConfig = {
     qrImage: "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fpay.ababank.com%2Fwedding-chomrern-pichsomaly",
   },
   music: {
-    title: "ភ្ជាប់និស្ស័យ (Phjoap Nissai)",
+    title: "សន្យាស្មោះតែអូនម្នាក់",
     artist: "Khmer Wedding Love Song",
-    url: "/wedding_music.mp3",
+    url: "/wedding_music.mp3?v=2",
   },
 };
 

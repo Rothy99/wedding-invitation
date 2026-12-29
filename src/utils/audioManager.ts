@@ -1,6 +1,7 @@
 // Global Wedding Audio Controller for Reliable Autoplay Across Mobile & Desktop
 import { backgroundConfig } from '../config/backgroundConfig';
 import { firstScreenConfig } from '../config/firstScreenConfig';
+import { weddingData } from '../config/weddingConfig';
 
 type AudioSubscriber = (playing: boolean, isBlocked: boolean) => void;
 
@@ -28,7 +29,7 @@ class WeddingAudioManager {
     const isFirstScreenVideo = 
       (firstScreenConfig.type === 'video' && firstScreenConfig.video.hasAudio) ||
       (firstScreenConfig.type === 'match_background' && isBgVideo);
-    return isBgVideo || isFirstScreenVideo || firstScreenConfig.audio.playMusic;
+    return isBgVideo || isFirstScreenVideo;
   }
 
   /** Attach the background video element to synchronize volume and playback states */
@@ -55,7 +56,7 @@ class WeddingAudioManager {
   private initAudio() {
     if (this.audio || this.isVideoAudioMode()) return;
     try {
-      this.audio = new Audio('/wedding_music.mp3');
+      this.audio = new Audio(weddingData.music.url || '/wedding_music.mp3');
       this.audio.loop = true;
       this.audio.preload = 'auto';
       // Required for mobile Safari & iOS WebKit
@@ -131,6 +132,7 @@ class WeddingAudioManager {
             .then(() => {
               this.isPlaying = true;
               this.isBlocked = false;
+              this.shouldPlayOnUnlock = false;
               this.notify();
             })
             .catch((err) => {

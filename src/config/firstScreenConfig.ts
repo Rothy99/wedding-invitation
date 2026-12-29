@@ -137,7 +137,7 @@ export const firstScreenConfig: FirstScreenConfig = {
     url: '/wedding_video.mp4',
     poster: '/wedding_video_poster.jpg',
     objectPosition: 'center 25%',
-    hasAudio: true,
+    hasAudio: false,
     volume: 1.0,
   },
 

@@ -95,11 +95,11 @@ export const backgroundConfig: BackgroundConfig = {
   // 3. VIDEO CONFIGURATION (បើជ្រើសរើស Video)
   // ===================================================================
   video: {
-    // Web-optimized MP4 wedding video with built-in music
+    // Web-optimized MP4 wedding video (muted so custom wedding_music.mp3 plays cleanly)
     url: '/wedding_video.mp4',
     poster: '/wedding_video_poster.jpg',
-    // Video has its own music/audio -> MP3 music is automatically disabled!
-    hasAudio: true,
+    // Set false so the custom wedding song (wedding_music.mp3) plays as the soundtrack!
+    hasAudio: false,
     loop: true,
     volume: 0.9,
     playbackRate: 1.0,
