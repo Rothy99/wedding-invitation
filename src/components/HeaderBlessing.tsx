@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { KhmerDivider, KhmerCorner, KbachPhkaChan, KhmerCardBackground } from './KhmerMotif';
 import { RoyalMonogramSeal } from './RoyalMonogramSeal';
 import { weddingData } from '../config/weddingConfig';
-import { UserCheck, ChevronDown, Calendar, MapPin, Moon } from 'lucide-react';
+import { ChevronDown, Calendar, MapPin, Moon } from 'lucide-react';
 
 interface HeaderBlessingProps {
   isRevealed?: boolean;
@@ -121,14 +121,6 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
 
         {/* Card Content */}
         <div className="relative z-10 space-y-2.5">
-          {/* Personalized Guest Badge if provided */}
-          {guestName && (
-            <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-primary-pink border border-pink-200/70 text-xs sm:text-sm font-kantumruy font-bold mb-2 animate-fadeIn">
-              <UserCheck className="w-3.5 h-3.5 text-pink-100" />
-              <span>សូមគោរពអញ្ជើញ៖ {guestName}</span>
-            </div>
-          )}
-
           <p className="font-kantumruy text-sm sm:text-base text-stone-700 leading-relaxed font-normal">
             យើងខ្ញុំមានកិត្តិយសដ៏ខ្ពង់ខ្ពស់ សូមគោរពអញ្ជើញ
           </p>
