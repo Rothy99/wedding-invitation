@@ -133,9 +133,9 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
             យើងខ្ញុំមានកិត្តិយសដ៏ខ្ពង់ខ្ពស់ សូមគោរពអញ្ជើញ
           </p>
 
-          <p className="font-kantumruy text-base sm:text-lg md:text-xl text-primary-900 font-bold leading-relaxed tracking-normal py-0.5">
+          <p className="font-kantumruy text-base sm:text-lg md:text-xl text-primary-900 leading-[1.9] tracking-normal py-0.5">
             {guestName ? (
-              <span className="font-moul text-lg sm:text-xl text-primary-800">
+              <span className="font-moul text-lg sm:text-xl text-primary-800 leading-[1.9] inline-block">
                 {guestName}
               </span>
             ) : (

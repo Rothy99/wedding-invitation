@@ -132,7 +132,7 @@ export const GallerySection: React.FC = () => {
                 <div className="w-8 h-8 rounded-full bg-white/95 text-primary-800 flex items-center justify-center mx-auto mb-1.5 shadow-sm">
                   <ZoomIn className="w-4 h-4" />
                 </div>
-                <p className="text-white text-xs font-kantumruy font-medium line-clamp-1">
+                <p className="text-white text-xs font-kantumruy font-medium leading-[1.7]">
                   {photo.captionKhmer}
                 </p>
               </div>

@@ -352,9 +352,9 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
               </div>
             </div>
             {firstScreenConfig.branding.lunarDateTextKhmer && (
-              <div className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-white/95 backdrop-blur-md border border-pink-200 text-primary-900 text-[9.5px] sm:text-[10.5px] font-kantumruy font-medium shadow-md max-w-[96%]">
+              <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-pink-200 text-primary-900 text-[9.5px] sm:text-[10.5px] font-kantumruy font-medium shadow-md max-w-[96%]">
                 <Moon className="w-2.5 h-2.5 text-primary-600 flex-shrink-0" />
-                <span className="truncate">{firstScreenConfig.branding.lunarDateTextKhmer}</span>
+                <span className="truncate leading-[1.7]">{firstScreenConfig.branding.lunarDateTextKhmer}</span>
               </div>
             )}
           </div>
@@ -365,16 +365,18 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         {/* ========================================================= */}
         {guestName && (
           <div 
-            className={`absolute left-1/2 -translate-x-1/2 w-[74%] max-w-[280px] z-30 pointer-events-none flex items-center justify-center transition-all duration-600 ease-out ${
+            className={`absolute left-1/2 -translate-x-1/2 w-[82%] max-w-[310px] z-30 pointer-events-none flex items-center justify-center transition-all duration-600 ease-out ${
               isOpen ? 'scale-90 opacity-0 -translate-y-4' : 'scale-100 opacity-100 translate-y-0'
             }`}
             style={{ bottom: '28%' }}
           >
-            <div className="relative overflow-hidden w-full py-2 px-3 rounded-xl glass-crystal-light text-center">
-              <KhmerCardBackground patternOpacity={0.05} watermarkOpacity={0} />
-              <div className="relative z-10">
-                <span className="text-[10px] text-primary-600 font-kantumruy font-semibold block">សូមគោរពអញ្ជើញ</span>
-                <span className="font-moul text-xs sm:text-sm text-primary-900 line-clamp-1 font-bold mt-0.5">
+            <div className="relative overflow-hidden w-full py-2.5 px-4 rounded-2xl glass-crystal-light text-center">
+              <KhmerCardBackground patternOpacity={0.04} watermarkOpacity={0} />
+              <div className="relative z-10 flex flex-col items-center">
+                <span className="text-[11px] sm:text-xs text-primary-600 font-kantumruy font-medium leading-[1.7] block">
+                  សូមគោរពអញ្ជើញ
+                </span>
+                <span className="font-moul text-sm sm:text-base text-primary-900 leading-[1.9] pt-0.5 pb-0.5 block break-words">
                   {guestName}
                 </span>
               </div>

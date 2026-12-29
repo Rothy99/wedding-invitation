@@ -50,7 +50,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
             ) : (
               <Music className="w-3.5 h-3.5 text-pink-200 animate-bounce flex-shrink-0" />
             )}
-            <span className="font-kantumruy font-medium text-[10px] sm:text-[11px] truncate max-w-[85px] sm:max-w-[150px]">
+            <span className="font-kantumruy font-medium text-[10px] sm:text-[11px] leading-[1.7] truncate max-w-[95px] sm:max-w-[160px]">
               {displayTitle}
             </span>
             {/* Animated sound equalizer bars */}
