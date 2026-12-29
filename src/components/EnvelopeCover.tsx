@@ -76,12 +76,12 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
     }
   }, []);
 
-  // Unmount completely after transition finishes (3700ms) to ensure full slow-motion completes
+  // Unmount completely right after smooth 1.35s door glide completes
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => {
         setIsDismissed(true);
-      }, 3700);
+      }, 1450);
       return () => clearTimeout(timer);
     } else {
       setIsDismissed(false);
@@ -93,7 +93,7 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
     setIsAnimating(true);
     setIsPressed(true);
 
-    // Synchronously trigger wedding audio in direct user interaction context
+    // Trigger smooth wedding soundtrack once in direct user interaction context
     weddingAudio.play();
 
     // Clear auto countdown timer if user clicked manually or timer expired
@@ -102,42 +102,26 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
       timerRef.current = null;
     }
 
-    // Wave 1: Immediate golden and rose petal confetti
-    confetti({
-      particleCount: 55,
-      spread: 80,
-      origin: { y: 0.62 },
-      colors: ['#EC4899', '#F472B6', '#FBCFE8', '#D4AF37', '#FFF7D6', '#F5DE96'],
-      disableForReducedMotion: true,
-      zIndex: 9999,
+    // Notify parent immediately on next paint frame for silky 60fps door glide
+    requestAnimationFrame(() => {
+      onOpen();
     });
 
-    // Wave 2: Soft shower of golden stardust from both sides
+    // Gentle lightweight petal confetti delayed slightly so door glide starts at 60fps
     setTimeout(() => {
       confetti({
-        particleCount: 35,
-        angle: 60,
-        spread: 50,
-        origin: { x: 0.08, y: 0.55 },
-        colors: ['#F472B6', '#FBCFE8', '#D4AF37', '#FFFDF5'],
+        particleCount: 36,
+        spread: 72,
+        origin: { y: 0.62 },
+        colors: ['#EC4899', '#F472B6', '#FBCFE8', '#D4AF37', '#FFF7D6'],
+        disableForReducedMotion: true,
         zIndex: 9999,
       });
-      confetti({
-        particleCount: 35,
-        angle: 120,
-        spread: 50,
-        origin: { x: 0.92, y: 0.55 },
-        colors: ['#F472B6', '#FBCFE8', '#D4AF37', '#FFFDF5'],
-        zIndex: 9999,
-      });
-    }, 650);
-
-    // Notify parent to reveal ceremony
-    onOpen();
+    }, 320);
 
     setTimeout(() => {
       setIsAnimating(false);
-    }, 3400);
+    }, 1400);
   };
 
   // Automatic countdown (configurable 10s) to open home invitation with sound
@@ -153,7 +137,6 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
         if (prev <= 1) {
           if (timerRef.current) clearInterval(timerRef.current);
           setTimeout(() => {
-            weddingAudio.play();
             handleOpenInvitation();
           }, 0);
           return 0;
@@ -177,13 +160,13 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#0D0A08] overflow-hidden transition-opacity duration-[3400ms] ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#0D0A08] overflow-hidden transition-opacity duration-[1350ms] ${
         isOpen
           ? 'opacity-0 pointer-events-none'
           : 'opacity-100 pointer-events-auto'
       }`}
       style={{
-        transitionTimingFunction: 'cubic-bezier(0.25, 1, 0.35, 1)',
+        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
         willChange: 'opacity',
       }}
     >
@@ -208,8 +191,9 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
           }`}
           style={{
             transitionDuration: `${firstScreenConfig.animation.doorOpenDurationMs}ms`,
-            transitionTimingFunction: 'cubic-bezier(0.25, 1, 0.35, 1)',
+            transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
             willChange: 'transform',
+            backfaceVisibility: 'hidden',
           }}
         >
           <div className="absolute top-0 left-0 w-[200%] h-full">
@@ -254,8 +238,9 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
           }`}
           style={{
             transitionDuration: `${firstScreenConfig.animation.doorOpenDurationMs}ms`,
-            transitionTimingFunction: 'cubic-bezier(0.25, 1, 0.35, 1)',
+            transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
             willChange: 'transform',
+            backfaceVisibility: 'hidden',
           }}
         >
           <div className="absolute top-0 right-0 w-[200%] h-full">

@@ -1,18 +1,21 @@
-// Global Wedding Audio Controller for Reliable Autoplay Across Mobile & Desktop
+// Global Wedding Audio Controller for Silky-Smooth Playback Across Mobile & Desktop
 import { backgroundConfig } from '../config/backgroundConfig';
 import { firstScreenConfig } from '../config/firstScreenConfig';
 import { weddingData } from '../config/weddingConfig';
 
 type AudioSubscriber = (playing: boolean, isBlocked: boolean) => void;
 
+const TARGET_VOLUME = 0.88;
+
 class WeddingAudioManager {
   private audio: HTMLAudioElement | null = null;
   private videoEl: HTMLVideoElement | null = null;
   private isPlaying: boolean = false;
   private isBlocked: boolean = false;
+  private isPlayPending: boolean = false;
   private listeners: Set<AudioSubscriber> = new Set();
   private shouldPlayOnUnlock: boolean = false;
-  private audioCtx: AudioContext | null = null;
+  private fadeFrameId: number | null = null;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -26,7 +29,7 @@ class WeddingAudioManager {
   /** Check if video is active and should provide audio instead of mp3 */
   public isVideoAudioMode(): boolean {
     const isBgVideo = backgroundConfig.type === 'video' && backgroundConfig.video.hasAudio;
-    const isFirstScreenVideo = 
+    const isFirstScreenVideo =
       (firstScreenConfig.type === 'video' && firstScreenConfig.video.hasAudio) ||
       (firstScreenConfig.type === 'match_background' && isBgVideo);
     return isBgVideo || isFirstScreenVideo;
@@ -56,103 +59,93 @@ class WeddingAudioManager {
   private initAudio() {
     if (this.audio || this.isVideoAudioMode()) return;
     try {
-      this.audio = new Audio(weddingData.music.url || '/wedding_music.mp3');
-      this.audio.loop = true;
-      this.audio.preload = 'auto';
+      const audio = new Audio(weddingData.music.url || '/wedding_music.mp3');
+      audio.loop = true;
+      audio.preload = 'auto';
       // Required for mobile Safari & iOS WebKit
-      (this.audio as any).playsInline = true;
-      this.audio.volume = 0.9;
-      this.audio.load();
+      (audio as unknown as { playsInline?: boolean }).playsInline = true;
+      audio.volume = TARGET_VOLUME;
 
-      this.audio.addEventListener('play', () => {
+      audio.addEventListener('play', () => {
         this.isPlaying = true;
         this.isBlocked = false;
+        this.shouldPlayOnUnlock = false;
         this.notify();
       });
 
-      this.audio.addEventListener('pause', () => {
+      audio.addEventListener('pause', () => {
         this.isPlaying = false;
         this.notify();
       });
 
-      this.audio.addEventListener('ended', () => {
+      audio.addEventListener('ended', () => {
         this.isPlaying = false;
         this.notify();
       });
+
+      this.audio = audio;
     } catch (e) {
       console.warn('Audio initialization warning:', e);
     }
   }
 
-  private initAudioContext() {
-    if (this.audioCtx) return;
-    try {
-      const AudioCtxClass =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (AudioCtxClass) {
-        this.audioCtx = new AudioCtxClass();
-      }
-    } catch (e) {
-      // AudioContext not supported or restricted
+  private cancelFade() {
+    if (this.fadeFrameId !== null) {
+      cancelAnimationFrame(this.fadeFrameId);
+      this.fadeFrameId = null;
     }
+  }
+
+  /** Smooth eased volume ramp (safe no-op on iOS where volume is hardware-controlled) */
+  private fadeVolume(
+    el: HTMLMediaElement,
+    from: number,
+    to: number,
+    durationMs: number,
+    onDone?: () => void
+  ) {
+    this.cancelFade();
+    const startTime = performance.now();
+    try {
+      el.volume = Math.max(0, Math.min(1, from));
+    } catch {
+      onDone?.();
+      return;
+    }
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / durationMs);
+      // Cubic ease-out for natural acoustic fade
+      const eased = 1 - Math.pow(1 - t, 3);
+      try {
+        el.volume = Math.max(0, Math.min(1, from + (to - from) * eased));
+      } catch {
+        this.fadeFrameId = null;
+        onDone?.();
+        return;
+      }
+
+      if (t < 1) {
+        this.fadeFrameId = requestAnimationFrame(step);
+      } else {
+        this.fadeFrameId = null;
+        onDone?.();
+      }
+    };
+
+    this.fadeFrameId = requestAnimationFrame(step);
   }
 
   private setupGlobalInteractionListeners() {
     const handleGesture = () => {
-      this.initAudioContext();
-
-      // Resume AudioContext if suspended
-      if (this.audioCtx && this.audioCtx.state === 'suspended') {
-        this.audioCtx.resume().catch(() => {});
-      }
-
-      // If in video audio mode and playback was requested
-      if (this.isVideoAudioMode() && this.shouldPlayOnUnlock && this.videoEl) {
-        this.videoEl.muted = false;
-        this.videoEl.volume = firstScreenConfig.audio.volume ?? backgroundConfig.video.volume ?? 1.0;
-        this.videoEl
-          .play()
-          .then(() => {
-            this.isPlaying = true;
-            this.isBlocked = false;
-            this.shouldPlayOnUnlock = false;
-            this.notify();
-          })
-          .catch(() => {});
+      if (!this.shouldPlayOnUnlock || this.isPlaying || this.isPlayPending) {
         return;
       }
-
-      // Normal MP3 mode
-      if (!this.isVideoAudioMode()) {
-        this.initAudio();
-        if (this.shouldPlayOnUnlock && !this.isPlaying && this.audio) {
-          this.audio
-            .play()
-            .then(() => {
-              this.isPlaying = true;
-              this.isBlocked = false;
-              this.shouldPlayOnUnlock = false;
-              this.notify();
-            })
-            .catch((err) => {
-              console.warn('Playback gesture retry error:', err);
-            });
-        }
-      }
+      this.play();
     };
 
-    // Attach to all user gesture events across desktop and mobile devices
-    const events = [
-      'touchstart',
-      'touchend',
-      'pointerdown',
-      'pointerup',
-      'mousedown',
-      'click',
-      'keydown',
-    ];
-
+    // Minimal clean gesture set to avoid duplicate concurrent play() collisions on a single tap
+    const events = ['pointerdown', 'click', 'keydown'];
     events.forEach((evt) => {
       window.addEventListener(evt, handleGesture, { passive: true, capture: true });
     });
@@ -160,47 +153,80 @@ class WeddingAudioManager {
 
   public play(): Promise<void> {
     this.shouldPlayOnUnlock = true;
-    this.initAudioContext();
 
-    if (this.audioCtx && this.audioCtx.state === 'suspended') {
-      this.audioCtx.resume().catch(() => {});
+    // Video Mode: Unmute and fade in video audio cleanly
+    if (this.isVideoAudioMode()) {
+      if (!this.videoEl) return Promise.resolve();
+      if (!this.videoEl.paused && !this.videoEl.muted && this.isPlaying) {
+        return Promise.resolve();
+      }
+      if (this.isPlayPending) return Promise.resolve();
+
+      this.isPlayPending = true;
+      const targetVol = firstScreenConfig.audio.volume ?? backgroundConfig.video.volume ?? TARGET_VOLUME;
+      this.videoEl.muted = false;
+      return this.videoEl
+        .play()
+        .then(() => {
+          this.isPlayPending = false;
+          this.isPlaying = true;
+          this.isBlocked = false;
+          this.shouldPlayOnUnlock = false;
+          if (this.videoEl) {
+            this.fadeVolume(this.videoEl, 0.05, targetVol, 900);
+          }
+          this.notify();
+        })
+        .catch(() => {
+          this.isPlayPending = false;
+          this.isPlaying = false;
+          this.isBlocked = true;
+          this.notify();
+        });
     }
 
-    // Video Mode: Unmute and play the video audio, skip MP3 completely!
-    if (this.isVideoAudioMode()) {
-      if (this.videoEl) {
-        this.videoEl.muted = false;
-        this.videoEl.volume = firstScreenConfig.audio.volume ?? backgroundConfig.video.volume ?? 1.0;
-        return this.videoEl
-          .play()
-          .then(() => {
-            this.isPlaying = true;
-            this.isBlocked = false;
-            this.notify();
-          })
-          .catch((err) => {
-            console.warn('Video audio autoplay waiting for user gesture:', err);
-            this.isPlaying = false;
-            this.isBlocked = true;
-            this.notify();
-          });
-      }
+    // MP3 Mode: Guard strictly against duplicate overlapping play() calls
+    this.initAudio();
+    if (!this.audio) return Promise.resolve();
+
+    if (!this.audio.paused && this.isPlaying) {
+      this.shouldPlayOnUnlock = false;
       return Promise.resolve();
     }
 
-    // Image Mode: Play normal wedding MP3 audio
-    this.initAudio();
-    if (!this.audio) return Promise.resolve();
+    if (this.isPlayPending) {
+      return Promise.resolve();
+    }
+
+    this.isPlayPending = true;
+    const isFreshStart = this.audio.currentTime < 0.1;
+
+    // Start low before play() so there is zero abrupt volume pop
+    try {
+      this.audio.volume = isFreshStart ? 0.04 : 0.12;
+    } catch {
+      // Ignore on iOS read-only volume
+    }
 
     return this.audio
       .play()
       .then(() => {
+        this.isPlayPending = false;
         this.isPlaying = true;
         this.isBlocked = false;
+        this.shouldPlayOnUnlock = false;
+        if (this.audio) {
+          this.fadeVolume(
+            this.audio,
+            isFreshStart ? 0.04 : 0.12,
+            TARGET_VOLUME,
+            isFreshStart ? 1200 : 500
+          );
+        }
         this.notify();
       })
-      .catch((err) => {
-        console.warn('Autoplay blocked by browser policy, waiting for user touch:', err);
+      .catch(() => {
+        this.isPlayPending = false;
         this.isPlaying = false;
         this.isBlocked = true;
         this.notify();
@@ -210,27 +236,41 @@ class WeddingAudioManager {
   public pause(): void {
     this.shouldPlayOnUnlock = false;
     this.isBlocked = false;
+    this.isPlayPending = false;
+    this.cancelFade();
 
-    // Video Mode: Mute video audio
+    // Video Mode: Smooth fade-out then mute
     if (this.isVideoAudioMode()) {
       if (this.videoEl) {
-        this.videoEl.muted = true;
+        const v = this.videoEl;
+        this.fadeVolume(v, v.volume, 0, 220, () => {
+          v.muted = true;
+        });
       }
       this.isPlaying = false;
       this.notify();
       return;
     }
 
-    // MP3 Mode: Pause audio
+    // MP3 Mode: Smooth fade-out then pause (no harsh digital click)
     if (this.audio) {
-      this.audio.pause();
+      const a = this.audio;
       this.isPlaying = false;
       this.notify();
+      if (!a.paused) {
+        this.fadeVolume(a, a.volume, 0, 220, () => {
+          a.pause();
+          try {
+            a.volume = TARGET_VOLUME;
+          } catch {
+            // Ignore on iOS
+          }
+        });
+      }
     }
   }
 
   public toggle(): void {
-    // Video Mode: Toggle mute / unmute
     if (this.isVideoAudioMode()) {
       if (this.videoEl) {
         if (this.videoEl.muted || this.videoEl.paused) {
@@ -242,7 +282,6 @@ class WeddingAudioManager {
       return;
     }
 
-    // MP3 Mode: Toggle play / pause
     if (this.isPlaying) {
       this.pause();
     } else {

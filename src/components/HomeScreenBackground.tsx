@@ -56,20 +56,22 @@ export const HomeScreenBackground: React.FC<HomeScreenBackgroundProps> = ({ isEn
           loop={backgroundConfig.video.loop}
           muted={true} // Starts muted for reliable browser autoplay before user interaction
           preload="auto"
-          className={`w-full h-full object-cover object-center ${overlay.blurPx > 0 ? 'scale-[1.06]' : ''}`}
+          className="w-full h-full object-cover object-center"
           style={{
             filter: blurFilter,
             WebkitFilter: blurFilter,
+            transform: overlay.blurPx > 0 ? 'translate3d(0, 0, 0) scale(1.06)' : 'translate3d(0, 0, 0)',
           }}
         />
       ) : (
         <img
           src={backgroundConfig.image.url}
           alt={backgroundConfig.image.alt}
-          className={`w-full h-full object-cover object-[center_top] ${overlay.blurPx > 0 ? 'scale-[1.06]' : ''}`}
+          className="w-full h-full object-cover object-[center_top]"
           style={{
             filter: blurFilter,
             WebkitFilter: blurFilter,
+            transform: overlay.blurPx > 0 ? 'translate3d(0, 0, 0) scale(1.06)' : 'translate3d(0, 0, 0)',
           }}
           loading="eager"
         />

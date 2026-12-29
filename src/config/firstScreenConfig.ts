@@ -119,10 +119,10 @@ export const firstScreenConfig: FirstScreenConfig = {
   // 'image' displays the custom pre-wedding portrait on the first page
   type: 'image',
 
-  // Configurable countdown duration (changed to 10s as requested)
+  // Configurable countdown duration (10s) & crisp 1.35s silky door glide
   duration: {
     countdownSeconds: 10,
-    doorOpenDurationMs: 3400,
+    doorOpenDurationMs: 1350,
     autoOpenEnabled: true,
   },
 
@@ -149,7 +149,7 @@ export const firstScreenConfig: FirstScreenConfig = {
   },
 
   animation: {
-    doorOpenDurationMs: 3400,
+    doorOpenDurationMs: 1350,
     autoOpenCountdownSeconds: 10, // synchronized to 10 seconds
     showLightBeam: true,
     showMonogramSeal: true,

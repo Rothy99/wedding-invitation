@@ -110,7 +110,7 @@ export const backgroundConfig: BackgroundConfig = {
   // ===================================================================
   overlay: {
     tintOpacity: 0.68, // Dreamy soft blush-pink frosted veil
-    blurPx: 8, // Smooth cinematic soft-focus blur on background video
+    blurPx: 6, // Lightweight smooth 60fps soft-focus blur on background video
     pinkGlowOpacity: 0.28, // Gentle romantic rose-pink ambient glow
     showSilkPattern: true, // Authentic Khmer silk watermark
     showVignette: true, // Smooth blush-pink top & bottom vignette

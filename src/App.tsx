@@ -16,7 +16,6 @@ import { KbachVineRibbon } from './components/KhmerMotif';
 import { ScrollReveal } from './components/ScrollReveal';
 import { CycleSparkleOverlay } from './components/CycleSparkleOverlay';
 import { HomeScreenBackground } from './components/HomeScreenBackground';
-import { weddingAudio } from './utils/audioManager';
 import { weddingData } from './config/weddingConfig';
 import { ChevronUp } from 'lucide-react';
 
@@ -48,13 +47,13 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Free GPU memory after the 3.4s cinematic unveiling completes
+  // Free GPU layer immediately after the 1.35s silky unveiling completes
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     if (isEnvelopeOpen) {
       timer = setTimeout(() => {
         setIsOpeningDone(true);
-      }, 3600);
+      }, 1500);
     } else {
       setIsOpeningDone(false);
     }
@@ -65,8 +64,10 @@ export const App: React.FC = () => {
     setIsEnvelopeOpen(true);
     setIsCycleSparkleActive(true);
     setShouldAutoPlayMusic(true);
-    weddingAudio.play();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    // Avoid synchronous scroll jump mid-transition if already at top
+    if (window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   };
 
   const handleReopenEnvelope = () => {
@@ -108,20 +109,20 @@ export const App: React.FC = () => {
         <ChevronUp className="w-5 h-5 text-primary-700" />
       </button>
 
-      {/* Main Wedding Invitation Ceremony View - Cinematic Entrance with Complete GPU/Filter Release */}
+      {/* Main Wedding Invitation Ceremony View - Pure GPU Opacity+Translate Entrance (Zero Blur Jank) */}
       <main 
         className={`relative z-10 max-w-3xl mx-auto min-h-screen pb-12 px-3 sm:px-5 ${
           isOpeningDone && isEnvelopeOpen
             ? 'opacity-100 pointer-events-auto'
-            : `${!isOpeningDone ? 'transition-all duration-[3400ms]' : ''} ${
+            : `transition-[opacity,transform] duration-[1100ms] ${
                 isEnvelopeOpen 
-                  ? 'opacity-100 scale-100 translate-y-0 blur-0 pointer-events-auto' 
-                  : 'opacity-0 scale-[0.93] translate-y-8 blur-[4px] pointer-events-none'
+                  ? 'opacity-100 translate-y-0 pointer-events-auto' 
+                  : 'opacity-0 translate-y-4 pointer-events-none'
               }`
         }`}
         style={!isOpeningDone ? {
-          transitionTimingFunction: 'cubic-bezier(0.25, 1, 0.35, 1)',
-          willChange: 'transform, opacity, filter',
+          transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          willChange: 'transform, opacity',
         } : undefined}
       >
         {/* Top Auspicious Header & Formal Blessing with Staggered Entrance */}
