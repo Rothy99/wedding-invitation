@@ -5,6 +5,7 @@ import { toKhmerDigits, weddingData } from '../config/weddingConfig';
 import { backgroundConfig } from '../config/backgroundConfig';
 import { firstScreenConfig, getFirstScreenMedia } from '../config/firstScreenConfig';
 import { weddingAudio } from '../utils/audioManager';
+import { getGuestNameFromUrl } from '../utils/guestName';
 import { KbachPhkaChan, KhmerCardBackground } from './KhmerMotif';
 import { RoyalMonogramSeal } from './RoyalMonogramSeal';
 
@@ -63,16 +64,11 @@ export const EnvelopeCover: React.FC<EnvelopeCoverProps> = ({ onOpen, isOpen }) 
     };
   }, [media.type]);
 
-  // Extract guest name from URL parameters (?to=..., ?guest=..., ?name=...)
+  // Extract guest name from clean Khmer path (/to/...) or URL parameters (?to=..., ?guest=..., ?name=...)
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const name = params.get('to') || params.get('name') || params.get('guest') || '';
-      if (name) {
-        setGuestName(decodeURIComponent(name).trim());
-      }
-    } catch (e) {
-      console.warn('Could not parse guest name from URL', e);
+    const name = getGuestNameFromUrl();
+    if (name) {
+      setGuestName(name);
     }
   }, []);
 

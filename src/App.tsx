@@ -16,10 +16,13 @@ import { KbachVineRibbon } from './components/KhmerMotif';
 import { ScrollReveal } from './components/ScrollReveal';
 import { CycleSparkleOverlay } from './components/CycleSparkleOverlay';
 import { HomeScreenBackground } from './components/HomeScreenBackground';
+import { InviteLinkBuilder } from './components/InviteLinkBuilder';
+import { isInviteBuilderRoute, normalizeGuestUrlInAddressBar } from './utils/guestName';
 import { weddingData } from './config/weddingConfig';
 import { ChevronUp } from 'lucide-react';
 
 export const App: React.FC = () => {
+  const isInvitePage = isInviteBuilderRoute();
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const [isCycleSparkleActive, setIsCycleSparkleActive] = useState(false);
   const [shouldAutoPlayMusic, setShouldAutoPlayMusic] = useState(false);
@@ -46,6 +49,13 @@ export const App: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Upgrade raw ?to=<Khmer> URLs in the browser bar into clean short /g/<code> links
+  useEffect(() => {
+    if (!isInvitePage) {
+      normalizeGuestUrlInAddressBar();
+    }
+  }, [isInvitePage]);
 
   // Free GPU layer immediately after the 1.35s silky unveiling completes
   useEffect(() => {
@@ -76,6 +86,15 @@ export const App: React.FC = () => {
     setIsCycleSparkleActive(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (isInvitePage) {
+    return (
+      <div className="min-h-screen text-stone-800 font-kantumruy relative selection:bg-gold-500 selection:text-burgundy-950 overflow-x-hidden">
+        <HomeScreenBackground isEnvelopeOpen={true} />
+        <InviteLinkBuilder />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen text-stone-800 font-kantumruy relative selection:bg-gold-500 selection:text-burgundy-950 overflow-x-hidden">

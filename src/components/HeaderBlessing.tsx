@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { KhmerDivider, KhmerCorner, KbachPhkaChan, KhmerCardBackground } from './KhmerMotif';
 import { RoyalMonogramSeal } from './RoyalMonogramSeal';
 import { weddingData } from '../config/weddingConfig';
+import { getGuestNameFromUrl } from '../utils/guestName';
 import { ChevronDown, Calendar, MapPin, Moon } from 'lucide-react';
 
 interface HeaderBlessingProps {
@@ -12,16 +13,12 @@ export const HeaderBlessing: React.FC<HeaderBlessingProps> = ({ isRevealed = tru
   const [guestName, setGuestName] = useState<string>('');
   const { event } = weddingData;
 
-  // Read guest name if provided in URL parameter (?to=..., ?name=..., ?guest=...)
+  // Read guest name from clean Khmer path (/to/...) or URL parameter (?to=..., ?name=..., ?guest=...)
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const name = params.get('to') || params.get('name') || params.get('guest') || '';
-      if (name) {
-        setGuestName(decodeURIComponent(name).trim());
-      }
-    } catch (e) {
-      console.warn('Could not parse guest name from URL', e);
+    const name = getGuestNameFromUrl();
+    if (name) {
+      setGuestName(name);
+      document.title = `សូមគោរពអញ្ជើញ ${name} | ${weddingData.event.titleKhmer}`;
     }
   }, []);
 

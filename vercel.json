@@ -1,4 +1,10 @@
 {
+  "rewrites": [
+    { "source": "/g/(.*)", "destination": "/index.html" },
+    { "source": "/to/(.*)", "destination": "/index.html" },
+    { "source": "/guest/(.*)", "destination": "/index.html" },
+    { "source": "/invite", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
